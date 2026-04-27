@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events – IGGAARL</title>
+  <link rel="icon" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .ev-tabs { display: flex; gap: 0; border-bottom: 2px solid #e0e9e3; margin-bottom: 2.5rem; }
+    .ev-tab { padding: 12px 32px; border: none; background: transparent; color: #6c757d; font-weight: 600; font-size: 1rem; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all .25s; }
+    .ev-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .ev-tab:hover { color: var(--primary); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .event-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 3px 18px rgba(0,0,0,.08); transition: transform .3s, box-shadow .3s; height: 100%; }
+    .event-card:hover { transform: translateY(-6px); box-shadow: 0 10px 32px rgba(0,0,0,.13); }
+    .event-card .event-img { position: relative; }
+    .event-card .event-img img { width: 100%; height: 200px; object-fit: cover; }
+    .event-card .date-box { position: absolute; top: 14px; left: 14px; background: var(--primary-dark); color: #fff; border-radius: 10px; padding: 8px 14px; text-align: center; min-width: 60px; }
+    .event-card .date-box .day { font-size: 1.6rem; font-weight: 800; line-height: 1; }
+    .event-card .date-box .month { font-size: .72rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,.8); }
+    .event-card .status-badge { position: absolute; top: 14px; right: 14px; padding: 4px 12px; border-radius: 20px; font-size: .75rem; font-weight: 700; }
+    .status-upcoming { background: #e8f5e9; color: #1b5e20; }
+    .status-past { background: #fafafa; color: #888; border: 1px solid #ddd; }
+    .status-ongoing { background: #fff3cd; color: #856404; }
+    .event-card .card-body-inner { padding: 1.3rem; }
+    .event-card h5 { font-weight: 700; font-size: 1rem; color: var(--primary-dark); margin-bottom: 8px; line-height: 1.4; }
+    .event-card .event-meta { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .event-card .event-meta span { font-size: .82rem; color: #777; display: flex; align-items: center; gap: 6px; }
+    .event-card p { font-size: .83rem; color: #666; margin-bottom: 1rem; line-height: 1.6; }
+    .event-type-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: .72rem; font-weight: 700; margin-bottom: 8px; }
+    .type-conf { background: #e3f2fd; color: #1565c0; }
+    .type-train { background: #e8f5e9; color: #2e7d32; }
+    .type-field { background: #fff3e0; color: #e65100; }
+    .type-seminar { background: #f3e5f5; color: #6a1b9a; }
+    .type-workshop { background: #fce4ec; color: #c2185b; }
+  </style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader"><div class="preloader-inner"><div class="preloader-spinner"></div><div class="preloader-text">IGGAARL</div></div></div>
+<div class="scroll-top" id="scrollTop"><i class="bi bi-arrow-up-short"></i></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <i class="bi bi-x-lg menu-close" id="menuClose"></i>
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="our-leaders.html">Our Mentors</a></li>
+    <li><a href="library.html">Library</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="login.html">Sign In</a></li>
+  </ul>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span><i class="bi bi-geo-alt-fill me-1"></i>Pulivendula, YSR Kadapa, Andhra Pradesh</span>
+        <div class="top-bar-links">
+          <a href="Calendar.html"><i class="bi bi-calendar-check me-1"></i>Calendar</a>
+          <a href="podcast.html"><i class="bi bi-broadcast-pin me-1"></i>Podcast</a>
+          <a href="webinar.html"><i class="bi bi-laptop me-1"></i>Webinar</a>
+          <a href="login.html" class="btn btn-success btn-sm"><i class="bi bi-person-circle me-1"></i>Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="header-main">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="../index.html"><img src="../assets/img/logo.png" alt="IGGAARL" class="logo-img"></a>
+        <nav class="main-nav d-none d-xl-flex">
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Home</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">About</a></li>
+              <li><a class="dropdown-item" href="our-leaders.html">Our Mentors</a></li>
+              <li><a class="dropdown-item" href="../index.html#partners">Our Partners</a></li>
+            </ul>
+          </div>
+          <a class="nav-link" href="../index.html#academics">Academics</a>
+          <a class="nav-link" href="../index.html#research">Research</a>
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Resources</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="library.html">Library</a></li>
+              <li><a class="dropdown-item" href="research-library.html">Publications</a></li>
+              <li><a class="dropdown-item" href="global-library.html">Global Resources</a></li>
+              <li><a class="dropdown-item" href="success-stories.html">Success Stories</a></li>
+              <li><a class="dropdown-item" href="reports.html">Annual Reports</a></li>
+            </ul>
+          </div>
+          <a class="nav-link active" href="news-events.html">News &amp; Events</a>
+          <a class="nav-link" href="gallery.html">Gallery</a>
+        </nav>
+        <button class="navbar-toggler d-xl-none" id="mobileMenuBtn"><i class="bi bi-list fs-1" style="color:var(--primary)"></i></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Page Banner -->
+<section class="page-banner" style="background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%); padding: 80px 0; text-align:center; color:#fff;">
+  <div class="container">
+    <nav aria-label="breadcrumb" style="justify-content:center; display:flex; margin-bottom:.8rem;">
+      <ol class="breadcrumb" style="background:transparent; margin:0; padding:0;">
+        <li class="breadcrumb-item"><a href="../index.html" style="color:rgba(255,255,255,.75);">Home</a></li>
+        <li class="breadcrumb-item active" style="color:#fff;">Events</li>
+      </ol>
+    </nav>
+    <h1 class="display-5 fw-bold mb-2"><i class="bi bi-calendar-event me-3"></i>Events</h1>
+    <p class="lead" style="color:rgba(255,255,255,.85); max-width:640px; margin:0 auto;">Workshops, conferences, field visits, and training programs at IGGAARL</p>
+  </div>
+</section>
+
+<!-- Events Section -->
+<section class="section-pad" style="background: var(--bg-light);">
+  <div class="container">
+
+    <!-- Tabs -->
+    <div class="ev-tabs" data-aos="fade-up">
+      <button class="ev-tab active" data-tab="all"><i class="bi bi-grid me-2"></i>All Events</button>
+      <button class="ev-tab" data-tab="upcoming"><i class="bi bi-calendar-check me-2"></i>Upcoming</button>
+      <button class="ev-tab" data-tab="past"><i class="bi bi-clock-history me-2"></i>Past Events</button>
+    </div>
+
+    <!-- ALL EVENTS -->
+    <div class="tab-panel active" id="tab-all">
+      <div class="row g-4">
+
+        <!-- Event 1 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+          <div class="event-card">
+            <div class="event-img">
+              <img src="../assets/img/events-item-1.jpg" alt="National Symposium">
+              <div class="date-box"><span class="day">15</span><span class="month">May 2025</span></div>
+              <span class="status-badge status-upcoming">Upcoming</span>
+            </div>
+            <div class="card-body-inner">
+              <span class="event-type-badge type-conf"><i class="bi bi-megaphone me-1"></i>Conference</span>
+              <h5>National Symposium on Agroecology &amp; Food Systems Transformation</h5>
+              <div class="event-meta">
+                <span><i class="bi bi-geo-alt-fill" style="color:var(--primary);"></i>IGGAARL Campus, Pulivendula, AP</span>
+                <span><i class="bi bi-clock" style="color:var(--accent);"></i>9:00 AM – 5:00 PM IST</span>
+                <span><i class="bi bi-people" style="color:var(--primary);"></i>Expected: 400+ participants</span>
+              </div>
+              <p>A landmark national symposium bringing together scientists, farmers, policymakers, and development practitioners to discuss the transition to agroecological food systems in India.</p>
+              <div class="d-flex gap-2 flex-wrap">
+                <a href="#" class="btn btn-success btn-sm"><i class="bi bi-pencil-square me-1"></i>Register Now</a>
+                <a href="#" class="btn btn-outline-success btn-sm"><i class="bi bi-info-circle me-1"></i>Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 2 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="event-card">
+            <div class="event-img">
+              <img src="../assets/img/services-1.jpg" alt="Bio-Inputs Training">
+              <div class="date-box"><span class="day">22</span><span class="month">May 2025</span></div>
+              <span class="status-badge status-upcoming">Upcoming</span>
+            </div>
+            <div class="card-body-inner">
+              <span class="event-type-badge type-train"><i class="bi bi-person-check me-1"></i>Training</span>
+              <h5>Five-Day Intensive Training on Bio-Input Preparation &amp; Soil Restoration</h5>
+              <div class="event-meta">
+                <span><i class="bi bi-geo-alt-fill" style="color:var(--primary);"></i>IGGAARL Demo Farm, Pulivendula</span>
+                <span><i class="bi bi-clock" style="color:var(--accent);"></i>8:30 AM – 4:30 PM IST (5 Days)</span>
+                <span><i class="bi bi-people" style="color:var(--primary);"></i>Limited to 60 participants</span>
+              </div>
+              <p>Hands-on residential training for farmers and extension workers covering Jeevamrut, Bijamrut, Panchagavya, vermicomposting, and soil health assessment techniques.</p>
+              <div class="d-flex gap-2 flex-wrap">
+                <a href="#" class="btn btn-success btn-sm"><i class="bi bi-pencil-square me-1"></i>Register Now</a>
+                <a href="#" class="btn btn-outline-success btn-sm"><i class="bi bi-info-circle me-1"></i>Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 3 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+          <div class="event-card">
+            <div class="event-img">
+              <img src="../assets/img/events-item-2.jpg" alt="Field Visit">
+              <div class="date-box"><span class="day">08</span><span class="month">Jun 2025</span></div>
+              <span class="status-badge status-upcoming">Upcoming</span>
+            </div>
+            <div class="card-body-inner">
+              <span class="event-type-badge type-field"><i class="bi bi-signpost me-1"></i>Field Visit</span>
+              <h5>Indo-German Delegation: Cross-Farm Agroecology Field Study Tour</h5>
+              <div class="event-meta">
+                <span><i class="bi bi-geo-alt-fill" style="color:var(--primary);"></i>Kadapa &amp; Kurnool Districts, AP</span>
+                <span><i class="bi bi-clock" style="color:var(--accent);"></i>Full Day, 6:00 AM – 7:00 PM</span>
+                <span><i class="bi bi-people" style="color:var(--primary);"></i>20-member delegation</span>
+              </div>
+              <p>A curated field study tour for visiting German agroecology scholars and IGGAARL researchers across model natural farms in Kadapa and Kurnool districts, featuring farmer-led demonstrations.</p>
+              <div class="d-flex gap-2 flex-wrap">
+                <a href="#" class="btn btn-success btn-sm"><i class="bi bi-pencil-square me-1"></i>Register</a>
+                <a href="#" class="btn btn-outline-success btn-sm"><i class="bi bi-info-circle me-1"></i>Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 4 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+          <div class="event-card">
+            <div class="event-img">
+              <img src="../assets/img/services-2.jpg" alt="Seminar">
+              <div class="date-box"><span class="day">18</span><span class="month">Mar 2025</span></div>
+              <span class="status-badge status-past">Past</span>
+            </div>
+            <div class="card-body-inner">
+              <span class="event-type-badge type-seminar"><i class="bi bi-chat-left-text me-1"></i>Seminar</span>
+              <h5>International Seminar: Soil Microbiome &amp; the Future of Natural Farming</h5>
+              <div class="event-meta">
+                <span><i class="bi bi-geo-alt-fill" style="color:var(--primary);"></i>IGGAARL Seminar Hall &amp; Online</span>
+                <span><i class="bi bi-clock" style="color:var(--accent);"></i>10:00 AM – 3:00 PM IST</span>
+                <span><i class="bi bi-people" style="color:var(--primary);"></i>280 attended</span>
+              </div>
+              <p>International seminar featuring speakers from India, Germany, and the Netherlands discussing latest findings in soil microbiome research and implications for scaling natural farming.</p>
+              <div class="d-flex gap-2 flex-wrap">
+                <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-file-earmark-text me-1"></i>View Report</a>
+                <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-camera-video me-1"></i>Watch Recording</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 5 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="event-card">
+            <div class="event-img">
+              <img src="../assets/img/services-3.jpg" alt="Workshop">
+              <div class="date-box"><span class="day">28</span><span class="month">Feb 2025</span></div>
+              <span class="status-badge status-past">Past</span>
+            </div>
+            <div class="card-body-inner">
+              <span class="event-type-badge type-workshop"><i class="bi bi-tools me-1"></i>Workshop</span>
+              <h5>Workshop on Organic Value Chains &amp; Market Linkage for ZBNF Farmers</h5>
+              <div class="event-meta">
+                <span><i class="bi bi-geo-alt-fill" style="color:var(--primary);"></i>IGGAARL Training Hall, Pulivendula</span>
+                <span><i class="bi bi-clock" style="color:var(--accent);"></i>9:00 AM – 5:00 PM IST</span>
+                <span><i class="bi bi-people" style="color:var(--primary);"></i>150 farmers participated</span>
+              </div>
+              <p>A practical workshop connecting ZBNF-practicing farmers with organic market buyers, FPOs, and export aggregators. Covered organic certification, packaging, pricing, and digital marketing.</p>
+              <div class="d-flex gap-2 flex-wrap">
+                <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-file-earmark-text me-1"></i>View Report</a>
+                <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-images me-1"></i>Gallery</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 6 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+          <div class="event-card">
+            <div class="event-img">
+              <img src="../assets/img/services-4.jpg" alt="Annual Convocation">
+              <div class="date-box"><span class="day">14</span><span class="month">Jan 2025</span></div>
+              <span class="status-badge status-past">Past</span>
+            </div>
+            <div class="card-body-inner">
+              <span class="event-type-badge type-conf"><i class="bi bi-award me-1"></i>Annual Event</span>
+              <h5>IGGAARL 2nd Annual Convocation &amp; Research Showcase 2025</h5>
+              <div class="event-meta">
+                <span><i class="bi bi-geo-alt-fill" style="color:var(--primary);"></i>IGGAARL Campus, Pulivendula</span>
+                <span><i class="bi bi-clock" style="color:var(--accent);"></i>10:00 AM – 6:00 PM IST</span>
+                <span><i class="bi bi-people" style="color:var(--primary);"></i>600+ attendees</span>
+              </div>
+              <p>The annual gathering celebrating graduating cohorts, research excellence, and farmer innovation awards. Featured inaugural address by the Chief Minister of Andhra Pradesh and research poster exhibitions.</p>
+              <div class="d-flex gap-2 flex-wrap">
+                <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-file-earmark-text me-1"></i>View Report</a>
+                <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-images me-1"></i>Gallery</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /row -->
+    </div><!-- /tab-all -->
+
+    <!-- UPCOMING EVENTS (tab) -->
+    <div class="tab-panel" id="tab-upcoming">
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+          <div class="event-card">
+            <div class="event-img">
+              <img src="../assets/img/events-item-1.jpg" alt="National Symposium">
+              <div class="date-box"><span class="day">15</span><span class="month">May 2025</span></div>
+              <span class="status-badge status-upcoming">Upcoming</span>
+            </div>
+            <div class="card-body-inner">
+              <span class="event-type-badge type-conf"><i class="bi bi-megaphone me-1"></i>Conference</span>
+              <h5>National Symposium on Agroecology &amp; Food Systems Transformation</h5>
+              <div class="event-meta">
+                <span><i class="bi bi-geo-alt-fill" style="color:var(--primary);"></i>IGGAARL Campus, Pulivendula, AP</span>
+                <span><i class="bi bi-clock" style="color:var(--accent);"></i>9:00 AM – 5:00 PM IST</span>
+              </div>
+              <p>A landmark national symposium bringing together scientists, farmers, policymakers, and development practitioners.</p>
+              <a href="#" class="btn btn-success btn-sm"><i class="bi bi-pencil-square me-1"></i>Register Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="event-card">
+            <div class="event-img">
+              <img src="../assets/img/services-1.jpg" alt="Bio-Inputs Training">
+              <div class="date-box"><span class="day">22</span><span class="month">May 2025</span></div>
+              <span class="status-badge status-upcoming">Upcoming</span>
+            </div>
+            <div class="card-body-inner">
+              <span class="event-type-badge type-train"><i class="bi bi-person-check me-1"></i>Training</span>
+              <h5>Five-Day Intensive Training on Bio-Input Preparation &amp; Soil Restoration</h5>
+              <div class="event-meta">
+                <span><i class="bi bi-geo-alt-fill" style="color:var(--primary);"></i>IGGAARL Demo Farm, Pulivendula</span>
+                <span><i class="bi bi-clock" style="color:var(--accent);"></i>8:30 AM – 4:30 PM (5 Days)</span>
+              </div>
+              <p>Hands-on residential training for farmers and extension workers covering all key bio-inputs and soil restoration techniques.</p>
+              <a href="#" class="btn btn-success btn-sm"><i class="bi bi-pencil-square me-1"></i>Register Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+          <div class="event-card">
+            <div class="event-img">
+              <img src="../assets/img/events-item-2.jpg" alt="Field Visit">
+              <div class="date-box"><span class="day">08</span><span class="month">Jun 2025</span></div>
+              <span class="status-badge status-upcoming">Upcoming</span>
+            </div>
+            <div class="card-body-inner">
+              <span class="event-type-badge type-field"><i class="bi bi-signpost me-1"></i>Field Visit</span>
+              <h5>Indo-German Delegation: Cross-Farm Agroecology Field Study Tour</h5>
+              <div class="event-meta">
+                <span><i class="bi bi-geo-alt-fill" style="color:var(--primary);"></i>Kadapa &amp; Kurnool Districts</span>
+                <span><i class="bi bi-clock" style="color:var(--accent);"></i>Full Day Tour</span>
+              </div>
+              <p>A curated field study tour for Indo-German agroecology scholars across model natural farms in two districts.</p>
+              <a href="#" class="btn btn-success btn-sm"><i class="bi bi-pencil-square me-1"></i>Register</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /tab-upcoming -->
+
+    <!-- PAST EVENTS (tab) -->
+    <div class="tab-panel" id="tab-past">
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+          <div class="event-card">
+            <div class="event-img">
+              <img src="../assets/img/services-2.jpg" alt="Seminar">
+              <div class="date-box"><span class="day">18</span><span class="month">Mar 2025</span></div>
+              <span class="status-badge status-past">Past</span>
+            </div>
+            <div class="card-body-inner">
+              <span class="event-type-badge type-seminar"><i class="bi bi-chat-left-text me-1"></i>Seminar</span>
+              <h5>International Seminar: Soil Microbiome &amp; the Future of Natural Farming</h5>
+              <div class="event-meta">
+                <span><i class="bi bi-geo-alt-fill" style="color:var(--primary);"></i>IGGAARL Seminar Hall</span>
+                <span><i class="bi bi-people" style="color:var(--primary);"></i>280 attended</span>
+              </div>
+              <p>International seminar featuring researchers from India, Germany, and Netherlands on soil microbiome science.</p>
+              <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-camera-video me-1"></i>Watch Recording</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="event-card">
+            <div class="event-img">
+              <img src="../assets/img/services-3.jpg" alt="Workshop">
+              <div class="date-box"><span class="day">28</span><span class="month">Feb 2025</span></div>
+              <span class="status-badge status-past">Past</span>
+            </div>
+            <div class="card-body-inner">
+              <span class="event-type-badge type-workshop"><i class="bi bi-tools me-1"></i>Workshop</span>
+              <h5>Workshop on Organic Value Chains &amp; Market Linkage for ZBNF Farmers</h5>
+              <div class="event-meta">
+                <span><i class="bi bi-geo-alt-fill" style="color:var(--primary);"></i>IGGAARL Training Hall</span>
+                <span><i class="bi bi-people" style="color:var(--primary);"></i>150 farmers participated</span>
+              </div>
+              <p>Practical workshop connecting ZBNF-practicing farmers with organic market buyers and FPOs.</p>
+              <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-file-earmark-text me-1"></i>View Report</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+          <div class="event-card">
+            <div class="event-img">
+              <img src="../assets/img/services-4.jpg" alt="Convocation">
+              <div class="date-box"><span class="day">14</span><span class="month">Jan 2025</span></div>
+              <span class="status-badge status-past">Past</span>
+            </div>
+            <div class="card-body-inner">
+              <span class="event-type-badge type-conf"><i class="bi bi-award me-1"></i>Annual Event</span>
+              <h5>IGGAARL 2nd Annual Convocation &amp; Research Showcase 2025</h5>
+              <div class="event-meta">
+                <span><i class="bi bi-geo-alt-fill" style="color:var(--primary);"></i>IGGAARL Campus</span>
+                <span><i class="bi bi-people" style="color:var(--primary);"></i>600+ attendees</span>
+              </div>
+              <p>Annual gathering celebrating graduating cohorts, research excellence, and farmer innovation awards.</p>
+              <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-images me-1"></i>Gallery</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /tab-past -->
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <div class="footer-brand">
+          <img src="../assets/img/logo.png" alt="IGGAARL" style="height:52px; filter:brightness(0) invert(1);">
+          <p>IGGAARL Campus, Pulivendula, YSR Kadapa, Andhra Pradesh – 516390, India</p>
+          <p><i class="bi bi-envelope me-2"></i>iggaarl@ryss.ap.gov.in</p>
+        </div>
+        <div class="footer-social">
+          <a href="https://x.com/iggaarl" target="_blank"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://www.instagram.com/iggaarl" target="_blank"><i class="bi bi-instagram"></i></a>
+          <a href="https://linkedin.com/company/iggaarl" target="_blank"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="library.html">Library</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="news-events.html">News &amp; Events</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-col">
+          <h5>Policies</h5>
+          <ul>
+            <li><a href="rti.html">RTI</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="disclaimers.html">Disclaimers</a></li>
+            <li><a href="terms-conditions.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <span>&copy; 2025 IGGAARL. All Rights Reserved.</span>
+    <span><a href="disclaimers.html">Disclaimers</a> | <a href="terms-conditions.html">Terms</a></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+  document.querySelectorAll('.ev-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.ev-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      this.classList.add('active');
+      document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

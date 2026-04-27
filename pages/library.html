@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library – IGGAARL</title>
+  <link rel="icon" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .lib-tabs { display: flex; gap: 0; border-bottom: 2px solid #e0e9e3; margin-bottom: 2rem; }
+    .lib-tab { padding: 12px 32px; border: none; background: transparent; color: #6c757d; font-weight: 600; font-size: 1rem; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all .25s; }
+    .lib-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .lib-tab:hover { color: var(--primary); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .filter-sidebar { background: #fff; border-radius: 14px; padding: 1.5rem; box-shadow: 0 2px 18px rgba(0,0,0,.07); position: sticky; top: 100px; }
+    .filter-sidebar h6 { font-weight: 700; color: var(--primary-dark); border-bottom: 2px solid var(--bg-light); padding-bottom: 8px; margin-bottom: 1rem; }
+    .resource-card { background: #fff; border-radius: 14px; padding: 0; box-shadow: 0 2px 16px rgba(0,0,0,.08); overflow: hidden; transition: transform .3s, box-shadow .3s; height: 100%; }
+    .resource-card:hover { transform: translateY(-5px); box-shadow: 0 8px 30px rgba(0,0,0,.13); }
+    .resource-card .card-thumb { width: 100%; height: 180px; object-fit: cover; }
+    .resource-card .card-body-inner { padding: 1.1rem; }
+    .resource-card .card-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: .75rem; font-weight: 600; margin-bottom: 8px; }
+    .badge-book { background: #e8f5e9; color: #2e7d32; }
+    .badge-video { background: #fce4ec; color: #c2185b; }
+    .badge-course { background: #e3f2fd; color: #1565c0; }
+    .resource-card h6 { font-weight: 700; font-size: .95rem; margin-bottom: 6px; color: var(--primary-dark); line-height: 1.4; }
+    .resource-card p { font-size: .82rem; color: #666; margin-bottom: .8rem; }
+    .resource-card .card-meta { font-size: .78rem; color: #999; display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: .8rem; }
+    .resource-card .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .video-thumb-wrap { position: relative; }
+    .video-play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 50px; height: 50px; background: rgba(255,255,255,.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: var(--primary); box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+    .search-bar-wrap { background: #fff; border-radius: 50px; padding: 6px 6px 6px 20px; display: flex; align-items: center; box-shadow: 0 2px 18px rgba(0,0,0,.1); margin-bottom: 2rem; }
+    .search-bar-wrap input { border: none; outline: none; flex: 1; font-size: 1rem; background: transparent; }
+    .search-bar-wrap button { border-radius: 50px; padding: 8px 24px; }
+    .stats-bar { display: flex; gap: 24px; flex-wrap: wrap; background: var(--primary-dark); border-radius: 12px; padding: 1.2rem 2rem; margin-bottom: 2rem; color: #fff; }
+    .stat-item { text-align: center; }
+    .stat-item .num { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+    .stat-item .lbl { font-size: .8rem; opacity: .85; }
+  </style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader"><div class="preloader-inner"><div class="preloader-spinner"></div><div class="preloader-text">IGGAARL</div></div></div>
+<div class="scroll-top" id="scrollTop"><i class="bi bi-arrow-up-short"></i></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <i class="bi bi-x-lg menu-close" id="menuClose"></i>
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="our-leaders.html">Our Mentors</a></li>
+    <li><a href="library.html">Library</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="login.html">Sign In</a></li>
+  </ul>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span><i class="bi bi-geo-alt-fill me-1"></i>Pulivendula, YSR Kadapa, Andhra Pradesh</span>
+        <div class="top-bar-links">
+          <a href="Calendar.html"><i class="bi bi-calendar-check me-1"></i>Calendar</a>
+          <a href="podcast.html"><i class="bi bi-broadcast-pin me-1"></i>Podcast</a>
+          <a href="webinar.html"><i class="bi bi-laptop me-1"></i>Webinar</a>
+          <a href="login.html" class="btn btn-success btn-sm"><i class="bi bi-person-circle me-1"></i>Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="header-main">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="../index.html"><img src="../assets/img/logo.png" alt="IGGAARL" class="logo-img"></a>
+        <nav class="main-nav d-none d-xl-flex">
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Home</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">About</a></li>
+              <li><a class="dropdown-item" href="our-leaders.html">Our Mentors</a></li>
+              <li><a class="dropdown-item" href="../index.html#partners">Our Partners</a></li>
+            </ul>
+          </div>
+          <a class="nav-link" href="../index.html#academics">Academics</a>
+          <a class="nav-link" href="../index.html#research">Research</a>
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">Resources</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item active" href="library.html">Library</a></li>
+              <li><a class="dropdown-item" href="research-library.html">Publications</a></li>
+              <li><a class="dropdown-item" href="global-library.html">Global Resources</a></li>
+              <li><a class="dropdown-item" href="success-stories.html">Success Stories</a></li>
+              <li><a class="dropdown-item" href="reports.html">Annual Reports</a></li>
+            </ul>
+          </div>
+          <a class="nav-link" href="news-events.html">News &amp; Events</a>
+          <a class="nav-link" href="gallery.html">Gallery</a>
+        </nav>
+        <button class="navbar-toggler d-xl-none" id="mobileMenuBtn"><i class="bi bi-list fs-1" style="color:var(--primary)"></i></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Page Banner -->
+<section class="page-banner" style="background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%); padding: 80px 0; text-align:center; color:#fff;">
+  <div class="container">
+    <nav aria-label="breadcrumb" style="justify-content:center; display:flex; margin-bottom:.8rem;">
+      <ol class="breadcrumb" style="background:transparent; margin:0; padding:0;">
+        <li class="breadcrumb-item"><a href="../index.html" style="color:rgba(255,255,255,.75);">Home</a></li>
+        <li class="breadcrumb-item"><a href="#" style="color:rgba(255,255,255,.75);">Resources</a></li>
+        <li class="breadcrumb-item active" style="color:#fff;">Library</li>
+      </ol>
+    </nav>
+    <h1 class="display-5 fw-bold mb-2"><i class="bi bi-book me-3"></i>Library</h1>
+    <p class="lead" style="color:rgba(255,255,255,.85); max-width:640px; margin:0 auto;">Access curated books, video lectures, and structured courses on Natural Farming and Agroecology</p>
+  </div>
+</section>
+
+<!-- Stats Bar -->
+<div style="background: var(--primary-dark); padding: 1.2rem 0;">
+  <div class="container">
+    <div class="stats-bar justify-content-center justify-content-md-start">
+      <div class="stat-item"><div class="num">450+</div><div class="lbl">Books &amp; Manuals</div></div>
+      <div class="stat-item"><div class="num">120+</div><div class="lbl">Video Lectures</div></div>
+      <div class="stat-item"><div class="num">35+</div><div class="lbl">Online Courses</div></div>
+      <div class="stat-item"><div class="num">18</div><div class="lbl">Languages</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Library Section -->
+<section class="section-pad" style="background: var(--bg-light);">
+  <div class="container">
+
+    <!-- Search Bar -->
+    <div class="search-bar-wrap" data-aos="fade-up">
+      <i class="bi bi-search me-2 text-muted"></i>
+      <input type="text" id="libSearch" placeholder="Search books, videos, courses by title, author, or topic...">
+      <button class="btn btn-success">Search</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="lib-tabs" data-aos="fade-up">
+      <button class="lib-tab active" data-tab="books"><i class="bi bi-book me-2"></i>Books</button>
+      <button class="lib-tab" data-tab="videos"><i class="bi bi-play-circle me-2"></i>Videos</button>
+      <button class="lib-tab" data-tab="courses"><i class="bi bi-mortarboard me-2"></i>Courses</button>
+    </div>
+
+    <div class="row g-4">
+      <!-- Sidebar -->
+      <div class="col-lg-3" data-aos="fade-right">
+        <div class="filter-sidebar">
+          <h6><i class="bi bi-funnel me-2"></i>Filter Resources</h6>
+
+          <div class="mb-3">
+            <label class="form-label fw-600 small">Category</label>
+            <select class="form-select form-select-sm">
+              <option value="">All Categories</option>
+              <option>Natural Farming</option>
+              <option>Agroecology</option>
+              <option>Soil Science</option>
+              <option>Bio-inputs</option>
+              <option>Water Management</option>
+              <option>Organic Certification</option>
+              <option>Biodiversity</option>
+              <option>Climate &amp; Agriculture</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-600 small">Publication Year</label>
+            <select class="form-select form-select-sm">
+              <option value="">Any Year</option>
+              <option>2025</option>
+              <option>2024</option>
+              <option>2023</option>
+              <option>2022</option>
+              <option>2021</option>
+              <option>2020 &amp; Earlier</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-600 small">Language</label>
+            <select class="form-select form-select-sm">
+              <option value="">All Languages</option>
+              <option>English</option>
+              <option>Telugu</option>
+              <option>Hindi</option>
+              <option>German</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-600 small">Resource Type</label>
+            <div class="d-flex flex-column gap-2">
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="ft1" checked><label class="form-check-label small" for="ft1">Free Access</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="ft2" checked><label class="form-check-label small" for="ft2">Downloadable PDF</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="ft3"><label class="form-check-label small" for="ft3">Premium / Members</label></div>
+            </div>
+          </div>
+
+          <button class="btn btn-success btn-sm w-100 mt-2"><i class="bi bi-check-circle me-1"></i>Apply Filters</button>
+          <button class="btn btn-outline-secondary btn-sm w-100 mt-2"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset</button>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-lg-9">
+
+        <!-- ===== BOOKS TAB ===== -->
+        <div class="tab-panel active" id="tab-books">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <p class="mb-0 text-muted small">Showing <strong>6</strong> of <strong>450</strong> books</p>
+            <select class="form-select form-select-sm" style="width:auto;">
+              <option>Sort: Newest First</option>
+              <option>Sort: A–Z</option>
+              <option>Sort: Most Downloaded</option>
+            </select>
+          </div>
+          <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+              <div class="resource-card">
+                <img src="../assets/img/book-1.jpg" alt="Natural Farming Guide" class="card-thumb">
+                <div class="card-body-inner">
+                  <span class="card-badge badge-book"><i class="bi bi-book me-1"></i>Manual</span>
+                  <h6>Zero-Budget Natural Farming: A Complete Practitioner's Guide</h6>
+                  <p>Comprehensive guide covering Jeevamrut, Bijamrut, mulching and other ZBNF practices with field-tested protocols.</p>
+                  <div class="card-meta">
+                    <span><i class="bi bi-person me-1"></i>Subhash Palekar</span>
+                    <span><i class="bi bi-calendar me-1"></i>2023</span>
+                  </div>
+                  <div class="card-actions">
+                    <a href="#" class="btn btn-success btn-sm"><i class="bi bi-download me-1"></i>Download</a>
+                    <a href="#" class="btn btn-outline-success btn-sm"><i class="bi bi-eye me-1"></i>Preview</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+              <div class="resource-card">
+                <img src="../assets/img/book-2.jpg" alt="Agroecology Foundations" class="card-thumb">
+                <div class="card-body-inner">
+                  <span class="card-badge badge-book"><i class="bi bi-journal-text me-1"></i>Textbook</span>
+                  <h6>Agroecology: Science of Sustainable Agriculture</h6>
+                  <p>An academic introduction to agroecological principles, bio-diversity management, and ecosystem services in farmlands.</p>
+                  <div class="card-meta">
+                    <span><i class="bi bi-person me-1"></i>Dr. Miguel Altieri</span>
+                    <span><i class="bi bi-calendar me-1"></i>2022</span>
+                  </div>
+                  <div class="card-actions">
+                    <a href="#" class="btn btn-success btn-sm"><i class="bi bi-download me-1"></i>Download</a>
+                    <a href="#" class="btn btn-outline-success btn-sm"><i class="bi bi-eye me-1"></i>Preview</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+              <div class="resource-card">
+                <img src="../assets/img/book-3.jpg" alt="Soil Microbiome" class="card-thumb">
+                <div class="card-body-inner">
+                  <span class="card-badge badge-book"><i class="bi bi-book me-1"></i>Research Book</span>
+                  <h6>Soil Microbiome & Natural Farming: Harnessing Biological Capital</h6>
+                  <p>Deep dive into soil bacterial and fungal ecology and how natural farming practices rebuild soil microbial communities.</p>
+                  <div class="card-meta">
+                    <span><i class="bi bi-person me-1"></i>Dr. P. Raghavendra</span>
+                    <span><i class="bi bi-calendar me-1"></i>2024</span>
+                  </div>
+                  <div class="card-actions">
+                    <a href="#" class="btn btn-success btn-sm"><i class="bi bi-download me-1"></i>Download</a>
+                    <a href="#" class="btn btn-outline-success btn-sm"><i class="bi bi-eye me-1"></i>Preview</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+              <div class="resource-card">
+                <img src="../assets/img/book-4.jpg" alt="Farmer's Handbook" class="card-thumb">
+                <div class="card-body-inner">
+                  <span class="card-badge badge-book"><i class="bi bi-journal me-1"></i>Handbook</span>
+                  <h6>Farmer's Handbook on Bio-Input Preparation</h6>
+                  <p>Step-by-step illustrated guide for preparing Jeevamrut, Bijamrut, Panchagavya, Neemastra, and other bio-inputs at farm level.</p>
+                  <div class="card-meta">
+                    <span><i class="bi bi-person me-1"></i>IGGAARL Team</span>
+                    <span><i class="bi bi-calendar me-1"></i>2024</span>
+                  </div>
+                  <div class="card-actions">
+                    <a href="../assets/img/farmerbook.pdf" class="btn btn-success btn-sm" target="_blank"><i class="bi bi-download me-1"></i>Download</a>
+                    <a href="#" class="btn btn-outline-success btn-sm"><i class="bi bi-eye me-1"></i>Preview</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+              <div class="resource-card">
+                <img src="../assets/img/library.jpeg" alt="Water Stewardship" class="card-thumb">
+                <div class="card-body-inner">
+                  <span class="card-badge badge-book"><i class="bi bi-droplet me-1"></i>Manual</span>
+                  <h6>Water Stewardship in Natural Farming Systems</h6>
+                  <p>Covers rainwater harvesting, micro-irrigation, watershed management and water-efficient cropping systems for dryland farmers.</p>
+                  <div class="card-meta">
+                    <span><i class="bi bi-person me-1"></i>Dr. K. Venkateswarlu</span>
+                    <span><i class="bi bi-calendar me-1"></i>2023</span>
+                  </div>
+                  <div class="card-actions">
+                    <a href="#" class="btn btn-success btn-sm"><i class="bi bi-download me-1"></i>Download</a>
+                    <a href="#" class="btn btn-outline-success btn-sm"><i class="bi bi-eye me-1"></i>Preview</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+              <div class="resource-card">
+                <img src="../assets/img/books.jpeg" alt="Climate Resilient" class="card-thumb">
+                <div class="card-body-inner">
+                  <span class="card-badge badge-book"><i class="bi bi-globe me-1"></i>Guide</span>
+                  <h6>Climate-Resilient Agriculture Through Natural Farming</h6>
+                  <p>Adaptation strategies for small and marginal farmers using agroecological approaches to cope with climate variability.</p>
+                  <div class="card-meta">
+                    <span><i class="bi bi-person me-1"></i>Indo-German Team</span>
+                    <span><i class="bi bi-calendar me-1"></i>2025</span>
+                  </div>
+                  <div class="card-actions">
+                    <a href="#" class="btn btn-success btn-sm"><i class="bi bi-download me-1"></i>Download</a>
+                    <a href="#" class="btn btn-outline-success btn-sm"><i class="bi bi-eye me-1"></i>Preview</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /row books -->
+          <div class="text-center mt-4">
+            <a href="#" class="btn btn-outline-success px-5">View All Books <i class="bi bi-arrow-right ms-2"></i></a>
+          </div>
+        </div><!-- /tab-books -->
+
+        <!-- ===== VIDEOS TAB ===== -->
+        <div class="tab-panel" id="tab-videos">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <p class="mb-0 text-muted small">Showing <strong>4</strong> of <strong>120</strong> videos</p>
+            <select class="form-select form-select-sm" style="width:auto;"><option>Sort: Newest First</option></select>
+          </div>
+          <div class="row g-4">
+
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="50">
+              <div class="resource-card">
+                <div class="video-thumb-wrap">
+                  <img src="../assets/img/portfolio/Video_img.png" alt="ZBNF Video" class="card-thumb">
+                  <div class="video-play-btn"><i class="bi bi-play-fill"></i></div>
+                </div>
+                <div class="card-body-inner">
+                  <span class="card-badge badge-video"><i class="bi bi-camera-video me-1"></i>Video Lecture</span>
+                  <h6>Introduction to Zero-Budget Natural Farming – Module 1</h6>
+                  <p>An in-depth video introduction covering the four pillars of ZBNF: Jeevamrut, Bijamrut, mulching, and Waaphasa.</p>
+                  <div class="card-meta">
+                    <span><i class="bi bi-clock me-1"></i>45 mins</span>
+                    <span><i class="bi bi-eye me-1"></i>3,240 views</span>
+                    <span><i class="bi bi-calendar me-1"></i>Mar 2024</span>
+                  </div>
+                  <div class="card-actions">
+                    <a href="#" class="btn btn-danger btn-sm"><i class="bi bi-play-fill me-1"></i>Watch Now</a>
+                    <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-download me-1"></i>Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+              <div class="resource-card">
+                <div class="video-thumb-wrap">
+                  <img src="../assets/img/portfolio/Video_img.png" alt="Soil Health Video" class="card-thumb">
+                  <div class="video-play-btn"><i class="bi bi-play-fill"></i></div>
+                </div>
+                <div class="card-body-inner">
+                  <span class="card-badge badge-video"><i class="bi bi-camera-video me-1"></i>Field Demonstration</span>
+                  <h6>Soil Health Restoration Using Natural Farming Techniques</h6>
+                  <p>Field-level demonstration of composting, vermiculture, and green manuring to improve degraded soil health indicators.</p>
+                  <div class="card-meta">
+                    <span><i class="bi bi-clock me-1"></i>32 mins</span>
+                    <span><i class="bi bi-eye me-1"></i>2,180 views</span>
+                    <span><i class="bi bi-calendar me-1"></i>Jan 2024</span>
+                  </div>
+                  <div class="card-actions">
+                    <a href="#" class="btn btn-danger btn-sm"><i class="bi bi-play-fill me-1"></i>Watch Now</a>
+                    <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-download me-1"></i>Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="50">
+              <div class="resource-card">
+                <div class="video-thumb-wrap">
+                  <img src="../assets/img/portfolio/Video_img.png" alt="Bio-inputs Video" class="card-thumb">
+                  <div class="video-play-btn"><i class="bi bi-play-fill"></i></div>
+                </div>
+                <div class="card-body-inner">
+                  <span class="card-badge badge-video"><i class="bi bi-camera-video me-1"></i>Tutorial</span>
+                  <h6>Preparing Bio-Inputs at Farm Level – Step-by-Step Guide</h6>
+                  <p>Practical video tutorial on preparing Panchagavya, Beejamrut, Neemastra, and Brahmastra at the farm level.</p>
+                  <div class="card-meta">
+                    <span><i class="bi bi-clock me-1"></i>58 mins</span>
+                    <span><i class="bi bi-eye me-1"></i>5,420 views</span>
+                    <span><i class="bi bi-calendar me-1"></i>Nov 2023</span>
+                  </div>
+                  <div class="card-actions">
+                    <a href="#" class="btn btn-danger btn-sm"><i class="bi bi-play-fill me-1"></i>Watch Now</a>
+                    <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-download me-1"></i>Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+              <div class="resource-card">
+                <div class="video-thumb-wrap">
+                  <img src="../assets/img/portfolio/Video_img.png" alt="Agroforestry Video" class="card-thumb">
+                  <div class="video-play-btn"><i class="bi bi-play-fill"></i></div>
+                </div>
+                <div class="card-body-inner">
+                  <span class="card-badge badge-video"><i class="bi bi-camera-video me-1"></i>Documentary</span>
+                  <h6>Agroforestry Models in Andhra Pradesh – Success Stories</h6>
+                  <p>Documentary showcasing successful agroforestry integration by IGGAARL partner farmers across Andhra Pradesh.</p>
+                  <div class="card-meta">
+                    <span><i class="bi bi-clock me-1"></i>24 mins</span>
+                    <span><i class="bi bi-eye me-1"></i>1,830 views</span>
+                    <span><i class="bi bi-calendar me-1"></i>Feb 2025</span>
+                  </div>
+                  <div class="card-actions">
+                    <a href="#" class="btn btn-danger btn-sm"><i class="bi bi-play-fill me-1"></i>Watch Now</a>
+                    <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-download me-1"></i>Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /row videos -->
+          <div class="text-center mt-4">
+            <a href="#" class="btn btn-outline-danger px-5">View All Videos <i class="bi bi-arrow-right ms-2"></i></a>
+          </div>
+        </div><!-- /tab-videos -->
+
+        <!-- ===== COURSES TAB ===== -->
+        <div class="tab-panel" id="tab-courses">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <p class="mb-0 text-muted small">Showing <strong>4</strong> of <strong>35</strong> courses</p>
+            <select class="form-select form-select-sm" style="width:auto;"><option>Sort: Popular</option></select>
+          </div>
+          <div class="row g-4">
+
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="50">
+              <div class="resource-card">
+                <img src="../assets/img/farming.jpeg" alt="ZBNF Course" class="card-thumb">
+                <div class="card-body-inner">
+                  <span class="card-badge badge-course"><i class="bi bi-mortarboard me-1"></i>Certificate Course</span>
+                  <h6>Certified Natural Farming Practitioner – Level 1</h6>
+                  <p>A 6-week foundational course covering ZBNF theory, bio-input preparation, soil ecology, and crop management.</p>
+                  <div class="card-meta">
+                    <span><i class="bi bi-clock me-1"></i>6 Weeks</span>
+                    <span><i class="bi bi-people me-1"></i>1,240 enrolled</span>
+                    <span><i class="bi bi-star-fill text-warning me-1"></i>4.8</span>
+                  </div>
+                  <div class="card-actions">
+                    <a href="#" class="btn btn-primary btn-sm"><i class="bi bi-book me-1"></i>Enroll Now</a>
+                    <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-info-circle me-1"></i>Details</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+              <div class="resource-card">
+                <img src="../assets/img/training.jpeg" alt="Agroecology Course" class="card-thumb">
+                <div class="card-body-inner">
+                  <span class="card-badge badge-course"><i class="bi bi-mortarboard me-1"></i>Diploma Program</span>
+                  <h6>Post-Graduate Diploma in Agroecology &amp; Sustainable Agriculture</h6>
+                  <p>A comprehensive 6-month program for graduates, covering agroecology, policy, research methods, and field practicum.</p>
+                  <div class="card-meta">
+                    <span><i class="bi bi-clock me-1"></i>6 Months</span>
+                    <span><i class="bi bi-people me-1"></i>480 enrolled</span>
+                    <span><i class="bi bi-star-fill text-warning me-1"></i>4.9</span>
+                  </div>
+                  <div class="card-actions">
+                    <a href="#" class="btn btn-primary btn-sm"><i class="bi bi-book me-1"></i>Apply Now</a>
+                    <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-info-circle me-1"></i>Details</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="50">
+              <div class="resource-card">
+                <img src="../assets/img/fieldlearning.jpg" alt="Field Course" class="card-thumb">
+                <div class="card-body-inner">
+                  <span class="card-badge badge-course"><i class="bi bi-mortarboard me-1"></i>Short Course</span>
+                  <h6>Field-to-Market: Organic Value Chain Management</h6>
+                  <p>Learn organic certification processes, premium market linkages, farmer producer organisations, and export protocols.</p>
+                  <div class="card-meta">
+                    <span><i class="bi bi-clock me-1"></i>4 Weeks</span>
+                    <span><i class="bi bi-people me-1"></i>860 enrolled</span>
+                    <span><i class="bi bi-star-fill text-warning me-1"></i>4.6</span>
+                  </div>
+                  <div class="card-actions">
+                    <a href="#" class="btn btn-primary btn-sm"><i class="bi bi-book me-1"></i>Enroll Now</a>
+                    <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-info-circle me-1"></i>Details</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+              <div class="resource-card">
+                <img src="../assets/img/learning-education.jpeg" alt="Research Methods" class="card-thumb">
+                <div class="card-body-inner">
+                  <span class="card-badge badge-course"><i class="bi bi-mortarboard me-1"></i>Certificate Course</span>
+                  <h6>Research Methods in Agroecology &amp; Field Experimentation</h6>
+                  <p>Equips students and researchers with scientific tools for farm-level experimentation, data collection, and analysis.</p>
+                  <div class="card-meta">
+                    <span><i class="bi bi-clock me-1"></i>8 Weeks</span>
+                    <span><i class="bi bi-people me-1"></i>320 enrolled</span>
+                    <span><i class="bi bi-star-fill text-warning me-1"></i>4.7</span>
+                  </div>
+                  <div class="card-actions">
+                    <a href="#" class="btn btn-primary btn-sm"><i class="bi bi-book me-1"></i>Enroll Now</a>
+                    <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-info-circle me-1"></i>Details</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /row courses -->
+          <div class="text-center mt-4">
+            <a href="#" class="btn btn-outline-primary px-5">Browse All Courses <i class="bi bi-arrow-right ms-2"></i></a>
+          </div>
+        </div><!-- /tab-courses -->
+
+      </div><!-- /col-lg-9 -->
+    </div><!-- /row -->
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <div class="footer-brand">
+          <img src="../assets/img/logo.png" alt="IGGAARL" style="height:52px; filter:brightness(0) invert(1);">
+          <p>IGGAARL Campus, Pulivendula, YSR Kadapa, Andhra Pradesh – 516390, India</p>
+          <p><i class="bi bi-envelope me-2"></i>iggaarl@ryss.ap.gov.in</p>
+        </div>
+        <div class="footer-social">
+          <a href="https://x.com/iggaarl" target="_blank"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://www.instagram.com/iggaarl" target="_blank"><i class="bi bi-instagram"></i></a>
+          <a href="https://linkedin.com/company/iggaarl" target="_blank"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="library.html">Library</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="news-events.html">News &amp; Events</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-col">
+          <h5>Policies</h5>
+          <ul>
+            <li><a href="rti.html">RTI</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="disclaimers.html">Disclaimers</a></li>
+            <li><a href="terms-conditions.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <span>&copy; 2025 IGGAARL. All Rights Reserved.</span>
+    <span><a href="disclaimers.html">Disclaimers</a> | <a href="terms-conditions.html">Terms</a></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+  // Tab switching
+  document.querySelectorAll('.lib-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.lib-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      this.classList.add('active');
+      document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

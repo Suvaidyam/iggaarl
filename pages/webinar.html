@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webinars – IGGAARL</title>
+  <link rel="icon" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .webinar-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 3px 20px rgba(0,0,0,.09); transition: transform .3s, box-shadow .3s; height: 100%; display: flex; flex-direction: column; }
+    .webinar-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(0,0,0,.14); }
+    .webinar-card .webinar-banner { position: relative; height: 200px; overflow: hidden; }
+    .webinar-card .webinar-banner img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .webinar-card:hover .webinar-banner img { transform: scale(1.05); }
+    .webinar-card .webinar-banner .status-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 1rem; background: linear-gradient(to top, rgba(0,0,0,.6) 0%, transparent 60%); }
+    .status-upcoming { background: #43a047; color: #fff; padding: 4px 14px; border-radius: 20px; font-size: .75rem; font-weight: 700; display: inline-block; }
+    .status-past { background: rgba(255,255,255,.25); color: #fff; padding: 4px 14px; border-radius: 20px; font-size: .75rem; font-weight: 700; display: inline-block; border: 1px solid rgba(255,255,255,.4); }
+    .status-live { background: #e53935; color: #fff; padding: 4px 14px; border-radius: 20px; font-size: .75rem; font-weight: 700; display: inline-block; animation: pulseLive 1.5s ease-in-out infinite; }
+    @keyframes pulseLive { 0%, 100% { opacity: 1; } 50% { opacity: .7; } }
+    .webinar-card .card-body-inner { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; }
+    .webinar-type-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: .72rem; font-weight: 700; margin-bottom: 10px; }
+    .type-science { background: #e8f5e9; color: #2e7d32; }
+    .type-policy { background: #f3e5f5; color: #6a1b9a; }
+    .type-practice { background: #fff3e0; color: #e65100; }
+    .type-intl { background: #e3f2fd; color: #1565c0; }
+    .type-training { background: #fce4ec; color: #c2185b; }
+    .webinar-card h5 { font-weight: 700; font-size: 1rem; color: var(--primary-dark); margin-bottom: 8px; line-height: 1.4; }
+    .webinar-card p { font-size: .83rem; color: #666; flex: 1; margin-bottom: 1rem; line-height: 1.6; }
+    .webinar-card .web-meta { display: flex; flex-direction: column; gap: 5px; margin-bottom: 1rem; }
+    .webinar-card .web-meta span { font-size: .8rem; color: #777; display: flex; align-items: center; gap: 6px; }
+    .webinar-card .speakers-row { display: flex; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap; }
+    .speaker-chip { display: flex; align-items: center; gap: 5px; background: var(--bg-light); border-radius: 20px; padding: 4px 10px; font-size: .75rem; font-weight: 600; color: var(--primary-dark); }
+    .countdown-box { background: var(--primary-dark); border-radius: 10px; padding: 10px; display: flex; justify-content: center; gap: 10px; margin-bottom: 1rem; }
+    .cd-item { text-align: center; color: #fff; }
+    .cd-item .cd-num { font-size: 1.4rem; font-weight: 800; color: var(--accent); line-height: 1; }
+    .cd-item .cd-lbl { font-size: .62rem; text-transform: uppercase; letter-spacing: 1px; opacity: .75; }
+    .section-heading-strip { background: linear-gradient(90deg, var(--primary) 0%, transparent 100%); padding: 10px 20px; border-radius: 8px; margin-bottom: 1.8rem; }
+    .section-heading-strip h3 { color: #fff; font-weight: 800; font-size: 1.3rem; margin: 0; }
+    .section-divider { border: none; border-top: 2px dashed #c5dfc7; margin: 3rem 0; }
+    .registration-form { background: #fff; border-radius: 16px; padding: 2rem; box-shadow: 0 3px 20px rgba(0,0,0,.09); }
+    .registration-form h4 { font-weight: 800; color: var(--primary-dark); margin-bottom: 1.5rem; }
+    .past-card-overlay { background: linear-gradient(to top, rgba(0,0,0,.55), transparent); }
+  </style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader"><div class="preloader-inner"><div class="preloader-spinner"></div><div class="preloader-text">IGGAARL</div></div></div>
+<div class="scroll-top" id="scrollTop"><i class="bi bi-arrow-up-short"></i></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <i class="bi bi-x-lg menu-close" id="menuClose"></i>
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="our-leaders.html">Our Mentors</a></li>
+    <li><a href="library.html">Library</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="login.html">Sign In</a></li>
+  </ul>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span><i class="bi bi-geo-alt-fill me-1"></i>Pulivendula, YSR Kadapa, Andhra Pradesh</span>
+        <div class="top-bar-links">
+          <a href="Calendar.html"><i class="bi bi-calendar-check me-1"></i>Calendar</a>
+          <a href="podcast.html"><i class="bi bi-broadcast-pin me-1"></i>Podcast</a>
+          <a href="webinar.html" class="active"><i class="bi bi-laptop me-1"></i>Webinar</a>
+          <a href="login.html" class="btn btn-success btn-sm"><i class="bi bi-person-circle me-1"></i>Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="header-main">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="../index.html"><img src="../assets/img/logo.png" alt="IGGAARL" class="logo-img"></a>
+        <nav class="main-nav d-none d-xl-flex">
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Home</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">About</a></li>
+              <li><a class="dropdown-item" href="our-leaders.html">Our Mentors</a></li>
+              <li><a class="dropdown-item" href="../index.html#partners">Our Partners</a></li>
+            </ul>
+          </div>
+          <a class="nav-link" href="../index.html#academics">Academics</a>
+          <a class="nav-link" href="../index.html#research">Research</a>
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Resources</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="library.html">Library</a></li>
+              <li><a class="dropdown-item" href="research-library.html">Publications</a></li>
+              <li><a class="dropdown-item" href="global-library.html">Global Resources</a></li>
+              <li><a class="dropdown-item" href="success-stories.html">Success Stories</a></li>
+              <li><a class="dropdown-item" href="reports.html">Annual Reports</a></li>
+            </ul>
+          </div>
+          <a class="nav-link" href="news-events.html">News &amp; Events</a>
+          <a class="nav-link" href="gallery.html">Gallery</a>
+        </nav>
+        <button class="navbar-toggler d-xl-none" id="mobileMenuBtn"><i class="bi bi-list fs-1" style="color:var(--primary)"></i></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Page Banner -->
+<section class="page-banner" style="background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%); padding: 80px 0; text-align:center; color:#fff; position:relative; overflow:hidden;">
+  <div style="position:absolute; inset:0; background:url('../assets/img/webinar.jpg') center/cover no-repeat; opacity:.18;"></div>
+  <div class="container" style="position:relative;">
+    <nav aria-label="breadcrumb" style="justify-content:center; display:flex; margin-bottom:.8rem;">
+      <ol class="breadcrumb" style="background:transparent; margin:0; padding:0;">
+        <li class="breadcrumb-item"><a href="../index.html" style="color:rgba(255,255,255,.75);">Home</a></li>
+        <li class="breadcrumb-item active" style="color:#fff;">Webinars</li>
+      </ol>
+    </nav>
+    <h1 class="display-5 fw-bold mb-2"><i class="bi bi-laptop me-3"></i>Webinars</h1>
+    <p class="lead" style="color:rgba(255,255,255,.85); max-width:640px; margin:0 auto 1rem;">Live and recorded online sessions with global experts, researchers, and farmers on Natural Farming and Agroecology</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <span class="badge bg-white text-success px-3 py-2"><i class="bi bi-camera-video me-1"></i>60+ Sessions Hosted</span>
+      <span class="badge bg-white text-success px-3 py-2"><i class="bi bi-people me-1"></i>25,000+ Registered</span>
+      <span class="badge bg-white text-success px-3 py-2"><i class="bi bi-globe me-1"></i>Free to Attend</span>
+    </div>
+  </div>
+</section>
+
+<!-- Webinar Content -->
+<section class="section-pad" style="background: var(--bg-light);">
+  <div class="container">
+
+    <!-- UPCOMING WEBINARS -->
+    <div class="section-heading-strip" data-aos="fade-right">
+      <h3><i class="bi bi-calendar-check me-2"></i>Upcoming Webinars</h3>
+    </div>
+    <div class="row g-4 mb-2">
+
+      <!-- Upcoming 1 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="webinar-card">
+          <div class="webinar-banner">
+            <img src="../assets/img/webinar.jpg" alt="Soil Carbon Webinar">
+            <div class="status-overlay">
+              <div class="d-flex justify-content-between align-items-end">
+                <div>
+                  <span class="status-upcoming"><i class="bi bi-wifi me-1"></i>Upcoming</span>
+                  <div class="text-white mt-1" style="font-size:.75rem; opacity:.9;"><i class="bi bi-calendar me-1"></i>May 20, 2025 &nbsp; <i class="bi bi-clock me-1"></i>4:00 PM IST</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body-inner">
+            <span class="webinar-type-badge type-science"><i class="bi bi-flask me-1"></i>Science &amp; Research</span>
+            <h5>Soil Carbon Sequestration Through Natural Farming: Evidence, Methods, and Policy Pathways</h5>
+            <p>A comprehensive scientific webinar exploring the latest data on soil carbon gains from ZBNF practices, measurement methodologies, and implications for India's NDC commitments under the Paris Agreement.</p>
+            <div class="web-meta">
+              <span><i class="bi bi-geo-alt" style="color:var(--primary);"></i>Online – Zoom Webinar (Free Registration)</span>
+              <span><i class="bi bi-clock" style="color:var(--accent);"></i>2 Hours | 4:00 PM – 6:00 PM IST</span>
+              <span><i class="bi bi-people" style="color:var(--primary);"></i>500 seats available</span>
+            </div>
+            <div class="speakers-row">
+              <div class="speaker-chip"><i class="bi bi-person-fill"></i>Dr. R. Suresh Kumar</div>
+              <div class="speaker-chip"><i class="bi bi-person-fill"></i>Prof. F. Schneider</div>
+            </div>
+            <div class="countdown-box" id="countdown1">
+              <div class="cd-item"><div class="cd-num" id="cd1-d">23</div><div class="cd-lbl">Days</div></div>
+              <div class="cd-item"><div class="cd-num" id="cd1-h">14</div><div class="cd-lbl">Hours</div></div>
+              <div class="cd-item"><div class="cd-num" id="cd1-m">32</div><div class="cd-lbl">Mins</div></div>
+              <div class="cd-item"><div class="cd-num" id="cd1-s">08</div><div class="cd-lbl">Secs</div></div>
+            </div>
+            <a href="#register" class="btn btn-success w-100 fw-600"><i class="bi bi-pencil-square me-2"></i>Register for Free</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming 2 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="webinar-card">
+          <div class="webinar-banner">
+            <img src="../assets/img/webinars.jpg" alt="Market Linkage Webinar">
+            <div class="status-overlay">
+              <div class="d-flex justify-content-between align-items-end">
+                <div>
+                  <span class="status-upcoming"><i class="bi bi-wifi me-1"></i>Upcoming</span>
+                  <div class="text-white mt-1" style="font-size:.75rem; opacity:.9;"><i class="bi bi-calendar me-1"></i>June 5, 2025 &nbsp; <i class="bi bi-clock me-1"></i>3:00 PM IST</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body-inner">
+            <span class="webinar-type-badge type-practice"><i class="bi bi-cart me-1"></i>Market &amp; Value Chain</span>
+            <h5>Organic Market Access for Natural Farmers: Certification, Branding, and Digital Sales Channels</h5>
+            <p>Practical webinar covering the end-to-end journey of organic produce from farm gate to premium markets. Includes live demos of FPO registration, APEDA organic certification, and online marketplace onboarding.</p>
+            <div class="web-meta">
+              <span><i class="bi bi-geo-alt" style="color:var(--primary);"></i>Online – Google Meet (Free Registration)</span>
+              <span><i class="bi bi-clock" style="color:var(--accent);"></i>2.5 Hours | 3:00 PM – 5:30 PM IST</span>
+              <span><i class="bi bi-people" style="color:var(--primary);"></i>350 seats available</span>
+            </div>
+            <div class="speakers-row">
+              <div class="speaker-chip"><i class="bi bi-person-fill"></i>Dr. V. Rao</div>
+              <div class="speaker-chip"><i class="bi bi-person-fill"></i>Ms. S. Krishnan</div>
+            </div>
+            <div class="countdown-box">
+              <div class="cd-item"><div class="cd-num">39</div><div class="cd-lbl">Days</div></div>
+              <div class="cd-item"><div class="cd-num">08</div><div class="cd-lbl">Hours</div></div>
+              <div class="cd-item"><div class="cd-num">45</div><div class="cd-lbl">Mins</div></div>
+              <div class="cd-item"><div class="cd-num">20</div><div class="cd-lbl">Secs</div></div>
+            </div>
+            <a href="#register" class="btn btn-success w-100 fw-600"><i class="bi bi-pencil-square me-2"></i>Register for Free</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming 3 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+        <div class="webinar-card">
+          <div class="webinar-banner">
+            <img src="../assets/img/webinar.jpg" alt="Indo-German Webinar">
+            <div class="status-overlay">
+              <div class="d-flex justify-content-between align-items-end">
+                <div>
+                  <span class="status-upcoming"><i class="bi bi-wifi me-1"></i>Upcoming</span>
+                  <div class="text-white mt-1" style="font-size:.75rem; opacity:.9;"><i class="bi bi-calendar me-1"></i>June 18, 2025 &nbsp; <i class="bi bi-clock me-1"></i>2:30 PM IST</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body-inner">
+            <span class="webinar-type-badge type-intl"><i class="bi bi-globe me-1"></i>Indo-German Series</span>
+            <h5>Agroecology Policy Dialogue: India–Germany Perspectives on Transition Support Frameworks</h5>
+            <p>A joint IGGAARL–GIZ webinar bringing together policymakers, scientists, and farmers from India and Germany to discuss how government support systems, subsidies, and extension services can be redesigned for agroecological transition.</p>
+            <div class="web-meta">
+              <span><i class="bi bi-geo-alt" style="color:var(--primary);"></i>Online – Zoom Webinar (Free Registration)</span>
+              <span><i class="bi bi-clock" style="color:var(--accent);"></i>2 Hours | 2:30 PM – 4:30 PM IST</span>
+              <span><i class="bi bi-people" style="color:var(--primary);"></i>600 seats available</span>
+            </div>
+            <div class="speakers-row">
+              <div class="speaker-chip"><i class="bi bi-person-fill"></i>Dr. H. Weber</div>
+              <div class="speaker-chip"><i class="bi bi-person-fill"></i>Dr. P. Nair</div>
+              <div class="speaker-chip"><i class="bi bi-person-fill"></i>Ms. M. Schulz</div>
+            </div>
+            <div class="countdown-box">
+              <div class="cd-item"><div class="cd-num">52</div><div class="cd-lbl">Days</div></div>
+              <div class="cd-item"><div class="cd-num">05</div><div class="cd-lbl">Hours</div></div>
+              <div class="cd-item"><div class="cd-num">17</div><div class="cd-lbl">Mins</div></div>
+              <div class="cd-item"><div class="cd-num">44</div><div class="cd-lbl">Secs</div></div>
+            </div>
+            <a href="#register" class="btn btn-success w-100 fw-600"><i class="bi bi-pencil-square me-2"></i>Register for Free</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /upcoming row -->
+
+    <hr class="section-divider">
+
+    <!-- PAST WEBINARS -->
+    <div class="section-heading-strip" data-aos="fade-right">
+      <h3><i class="bi bi-clock-history me-2"></i>Past Webinars</h3>
+    </div>
+    <div class="row g-4 mb-5">
+
+      <!-- Past 1 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="webinar-card">
+          <div class="webinar-banner">
+            <img src="../assets/img/webinars.jpg" alt="Past Webinar">
+            <div class="status-overlay">
+              <div class="d-flex justify-content-between align-items-end">
+                <div>
+                  <span class="status-past"><i class="bi bi-check-circle me-1"></i>Completed</span>
+                  <div class="text-white mt-1" style="font-size:.75rem; opacity:.8;"><i class="bi bi-calendar me-1"></i>March 25, 2025 &nbsp; <i class="bi bi-people me-1"></i>842 attended</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body-inner">
+            <span class="webinar-type-badge type-science"><i class="bi bi-flask me-1"></i>Science</span>
+            <h5>Microbial Inoculants in Natural Farming: From Research Bench to Farmer Field</h5>
+            <p>A 2-hour scientific webinar presenting latest trials on mycorrhizal fungi and Rhizobium inoculants in natural farming systems across South India, with Q&amp;A with leading soil scientists.</p>
+            <div class="web-meta">
+              <span><i class="bi bi-people" style="color:var(--primary);"></i>842 registered, 680 attended</span>
+              <span><i class="bi bi-clock" style="color:var(--accent);"></i>2 Hours | Recorded</span>
+            </div>
+            <div class="speakers-row">
+              <div class="speaker-chip"><i class="bi bi-person-fill"></i>Dr. A. Krishnaswamy</div>
+              <div class="speaker-chip"><i class="bi bi-person-fill"></i>Dr. L. Padmaja</div>
+            </div>
+            <div class="d-flex gap-2 flex-wrap mt-auto">
+              <a href="#" class="btn btn-outline-success btn-sm w-100"><i class="bi bi-camera-video me-2"></i>Watch Recording</a>
+              <a href="#" class="btn btn-outline-secondary btn-sm w-100 mt-1"><i class="bi bi-file-earmark-text me-2"></i>Download Slides</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Past 2 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="webinar-card">
+          <div class="webinar-banner">
+            <img src="../assets/img/webinar.jpg" alt="Past Webinar 2">
+            <div class="status-overlay">
+              <div class="d-flex justify-content-between align-items-end">
+                <div>
+                  <span class="status-past"><i class="bi bi-check-circle me-1"></i>Completed</span>
+                  <div class="text-white mt-1" style="font-size:.75rem; opacity:.8;"><i class="bi bi-calendar me-1"></i>February 14, 2025 &nbsp; <i class="bi bi-people me-1"></i>1,240 attended</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body-inner">
+            <span class="webinar-type-badge type-policy"><i class="bi bi-building me-1"></i>Policy</span>
+            <h5>National Natural Farming Mission: Status, Challenges, and Recommendations for Andhra Pradesh</h5>
+            <p>Senior IGGAARL researchers presented findings from a statewide assessment of the National Natural Farming Mission's implementation in Andhra Pradesh, with policy recommendations for improvement.</p>
+            <div class="web-meta">
+              <span><i class="bi bi-people" style="color:var(--primary);"></i>1,240 registered, 980 attended</span>
+              <span><i class="bi bi-clock" style="color:var(--accent);"></i>2.5 Hours | Recorded</span>
+            </div>
+            <div class="speakers-row">
+              <div class="speaker-chip"><i class="bi bi-person-fill"></i>Dr. V. Rao</div>
+              <div class="speaker-chip"><i class="bi bi-person-fill"></i>Dr. B. Reddy</div>
+            </div>
+            <div class="d-flex gap-2 flex-wrap mt-auto">
+              <a href="#" class="btn btn-outline-success btn-sm w-100"><i class="bi bi-camera-video me-2"></i>Watch Recording</a>
+              <a href="#" class="btn btn-outline-secondary btn-sm w-100 mt-1"><i class="bi bi-file-earmark-text me-2"></i>Download Slides</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Past 3 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+        <div class="webinar-card">
+          <div class="webinar-banner">
+            <img src="../assets/img/webinars.jpg" alt="Past Webinar 3">
+            <div class="status-overlay">
+              <div class="d-flex justify-content-between align-items-end">
+                <div>
+                  <span class="status-past"><i class="bi bi-check-circle me-1"></i>Completed</span>
+                  <div class="text-white mt-1" style="font-size:.75rem; opacity:.8;"><i class="bi bi-calendar me-1"></i>January 28, 2025 &nbsp; <i class="bi bi-people me-1"></i>760 attended</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body-inner">
+            <span class="webinar-type-badge type-training"><i class="bi bi-person-check me-1"></i>Training Webinar</span>
+            <h5>Hands-On Online Training: Preparing Jeevamrut, Bijamrut, and Neemastra at Home</h5>
+            <p>An interactive training-style webinar where IGGAARL's field trainers demonstrated live preparation of key bio-inputs, with participants sharing their preparation attempts on camera and receiving real-time feedback.</p>
+            <div class="web-meta">
+              <span><i class="bi bi-people" style="color:var(--primary);"></i>760 registered, 620 attended</span>
+              <span><i class="bi bi-clock" style="color:var(--accent);"></i>3 Hours | Interactive | Recorded</span>
+            </div>
+            <div class="speakers-row">
+              <div class="speaker-chip"><i class="bi bi-person-fill"></i>K. Venkateswara Rao</div>
+              <div class="speaker-chip"><i class="bi bi-person-fill"></i>S. Devi</div>
+            </div>
+            <div class="d-flex gap-2 flex-wrap mt-auto">
+              <a href="#" class="btn btn-outline-success btn-sm w-100"><i class="bi bi-camera-video me-2"></i>Watch Recording</a>
+              <a href="#" class="btn btn-outline-secondary btn-sm w-100 mt-1"><i class="bi bi-file-earmark-text me-2"></i>Download Slides</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /past row -->
+
+    <!-- Registration Form -->
+    <div id="register" class="row g-4 align-items-center mt-3" data-aos="fade-up">
+      <div class="col-lg-5">
+        <img src="../assets/img/webinars.jpg" alt="Register for Webinar" style="width:100%; border-radius:16px; box-shadow: 0 6px 24px rgba(0,0,0,.12);">
+      </div>
+      <div class="col-lg-7">
+        <div class="registration-form">
+          <h4><i class="bi bi-pencil-square me-2" style="color:var(--accent);"></i>Register for a Webinar</h4>
+          <p class="text-muted small mb-3">All IGGAARL webinars are free to attend. Register below and receive the meeting link via email.</p>
+          <form>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-600">Full Name *</label>
+                <input type="text" class="form-control" placeholder="Your full name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-600">Email Address *</label>
+                <input type="email" class="form-control" placeholder="your@email.com" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-600">Phone Number</label>
+                <input type="tel" class="form-control" placeholder="+91 XXXXX XXXXX">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-600">Organization / Institution</label>
+                <input type="text" class="form-control" placeholder="Your affiliation">
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-600">Select Webinar *</label>
+                <select class="form-select" required>
+                  <option value="">-- Select a webinar --</option>
+                  <option>Soil Carbon Sequestration Webinar – May 20, 2025</option>
+                  <option>Organic Market Access Webinar – June 5, 2025</option>
+                  <option>Indo-German Policy Dialogue – June 18, 2025</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-600">Your Background / Occupation</label>
+                <select class="form-select">
+                  <option value="">-- Select your role --</option>
+                  <option>Farmer</option>
+                  <option>Researcher / Scientist</option>
+                  <option>Student</option>
+                  <option>Extension Worker / NGO</option>
+                  <option>Government Official</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-success btn-lg w-100 fw-700">
+                  <i class="bi bi-check-circle me-2"></i>Complete Registration
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <div class="footer-brand">
+          <img src="../assets/img/logo.png" alt="IGGAARL" style="height:52px; filter:brightness(0) invert(1);">
+          <p>IGGAARL Campus, Pulivendula, YSR Kadapa, Andhra Pradesh – 516390, India</p>
+          <p><i class="bi bi-envelope me-2"></i>iggaarl@ryss.ap.gov.in</p>
+        </div>
+        <div class="footer-social">
+          <a href="https://x.com/iggaarl" target="_blank"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://www.instagram.com/iggaarl" target="_blank"><i class="bi bi-instagram"></i></a>
+          <a href="https://linkedin.com/company/iggaarl" target="_blank"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="library.html">Library</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="news-events.html">News &amp; Events</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-col">
+          <h5>Policies</h5>
+          <ul>
+            <li><a href="rti.html">RTI</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="disclaimers.html">Disclaimers</a></li>
+            <li><a href="terms-conditions.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <span>&copy; 2025 IGGAARL. All Rights Reserved.</span>
+    <span><a href="disclaimers.html">Disclaimers</a> | <a href="terms-conditions.html">Terms</a></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+  // Simple countdown for Webinar 1 (May 20, 2025)
+  function updateCountdown() {
+    var target = new Date('2025-05-20T16:00:00+05:30');
+    var now = new Date();
+    var diff = target - now;
+    if (diff <= 0) return;
+    var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    var secs = Math.floor((diff % (1000 * 60)) / 1000);
+    var d = document.getElementById('cd1-d');
+    var h = document.getElementById('cd1-h');
+    var m = document.getElementById('cd1-m');
+    var s = document.getElementById('cd1-s');
+    if (d) d.textContent = String(days).padStart(2,'0');
+    if (h) h.textContent = String(hours).padStart(2,'0');
+    if (m) m.textContent = String(mins).padStart(2,'0');
+    if (s) s.textContent = String(secs).padStart(2,'0');
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+</script>
+</body>
+</html>

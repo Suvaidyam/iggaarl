@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Resources – IGGAARL</title>
+  <link rel="icon" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .global-resource-card { background: #fff; border-radius: 14px; padding: 1.5rem; box-shadow: 0 3px 18px rgba(0,0,0,.08); transition: transform .3s, box-shadow .3s; height: 100%; display: flex; flex-direction: column; }
+    .global-resource-card:hover { transform: translateY(-5px); box-shadow: 0 10px 32px rgba(0,0,0,.13); }
+    .global-resource-card .res-icon { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 1rem; }
+    .global-resource-card h6 { font-weight: 700; font-size: .98rem; color: var(--primary-dark); margin-bottom: 6px; }
+    .global-resource-card p { font-size: .83rem; color: #666; flex: 1; margin-bottom: 1rem; line-height: 1.6; }
+    .source-tag { display: inline-block; background: var(--bg-light); color: var(--primary); padding: 2px 10px; border-radius: 20px; font-size: .72rem; font-weight: 600; border: 1px solid #c5dfc7; margin-bottom: .6rem; }
+    .section-title-bar { border-left: 5px solid var(--primary); padding-left: 1rem; margin-bottom: 1.5rem; }
+    .section-title-bar h3 { font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; font-size: 1.4rem; }
+    .section-title-bar p { font-size: .85rem; color: #888; margin: 0; }
+    .search-bar-wrap { background: #fff; border-radius: 50px; padding: 6px 6px 6px 20px; display: flex; align-items: center; box-shadow: 0 2px 18px rgba(0,0,0,.1); margin-bottom: 2.5rem; }
+    .search-bar-wrap input { border: none; outline: none; flex: 1; font-size: 1rem; background: transparent; }
+    .search-bar-wrap button { border-radius: 50px; padding: 8px 24px; }
+    .category-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .category-nav a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 20px; border: 2px solid var(--primary); border-radius: 30px; color: var(--primary); text-decoration: none; font-size: .87rem; font-weight: 600; transition: all .25s; }
+    .category-nav a:hover, .category-nav a.active { background: var(--primary); color: #fff; }
+    .icon-db { background: #e8f5e9; color: #2e7d32; }
+    .icon-elearn { background: #e3f2fd; color: #1565c0; }
+    .icon-network { background: #fff3e0; color: #e65100; }
+    .cta-banner { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); border-radius: 16px; padding: 2.5rem; color: #fff; text-align: center; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader"><div class="preloader-inner"><div class="preloader-spinner"></div><div class="preloader-text">IGGAARL</div></div></div>
+<div class="scroll-top" id="scrollTop"><i class="bi bi-arrow-up-short"></i></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <i class="bi bi-x-lg menu-close" id="menuClose"></i>
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="our-leaders.html">Our Mentors</a></li>
+    <li><a href="library.html">Library</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="login.html">Sign In</a></li>
+  </ul>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span><i class="bi bi-geo-alt-fill me-1"></i>Pulivendula, YSR Kadapa, Andhra Pradesh</span>
+        <div class="top-bar-links">
+          <a href="Calendar.html"><i class="bi bi-calendar-check me-1"></i>Calendar</a>
+          <a href="podcast.html"><i class="bi bi-broadcast-pin me-1"></i>Podcast</a>
+          <a href="webinar.html"><i class="bi bi-laptop me-1"></i>Webinar</a>
+          <a href="login.html" class="btn btn-success btn-sm"><i class="bi bi-person-circle me-1"></i>Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="header-main">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="../index.html"><img src="../assets/img/logo.png" alt="IGGAARL" class="logo-img"></a>
+        <nav class="main-nav d-none d-xl-flex">
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Home</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">About</a></li>
+              <li><a class="dropdown-item" href="our-leaders.html">Our Mentors</a></li>
+              <li><a class="dropdown-item" href="../index.html#partners">Our Partners</a></li>
+            </ul>
+          </div>
+          <a class="nav-link" href="../index.html#academics">Academics</a>
+          <a class="nav-link" href="../index.html#research">Research</a>
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">Resources</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="library.html">Library</a></li>
+              <li><a class="dropdown-item" href="research-library.html">Publications</a></li>
+              <li><a class="dropdown-item active" href="global-library.html">Global Resources</a></li>
+              <li><a class="dropdown-item" href="success-stories.html">Success Stories</a></li>
+              <li><a class="dropdown-item" href="reports.html">Annual Reports</a></li>
+            </ul>
+          </div>
+          <a class="nav-link" href="news-events.html">News &amp; Events</a>
+          <a class="nav-link" href="gallery.html">Gallery</a>
+        </nav>
+        <button class="navbar-toggler d-xl-none" id="mobileMenuBtn"><i class="bi bi-list fs-1" style="color:var(--primary)"></i></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Page Banner -->
+<section class="page-banner" style="background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%); padding: 80px 0; text-align:center; color:#fff;">
+  <div class="container">
+    <nav aria-label="breadcrumb" style="justify-content:center; display:flex; margin-bottom:.8rem;">
+      <ol class="breadcrumb" style="background:transparent; margin:0; padding:0;">
+        <li class="breadcrumb-item"><a href="../index.html" style="color:rgba(255,255,255,.75);">Home</a></li>
+        <li class="breadcrumb-item"><a href="#" style="color:rgba(255,255,255,.75);">Resources</a></li>
+        <li class="breadcrumb-item active" style="color:#fff;">Global Resources</li>
+      </ol>
+    </nav>
+    <h1 class="display-5 fw-bold mb-2"><i class="bi bi-globe2 me-3"></i>Global Resources</h1>
+    <p class="lead" style="color:rgba(255,255,255,.85); max-width:640px; margin:0 auto;">Connecting you to world-class international databases, e-learning platforms, and research networks in agroecology</p>
+  </div>
+</section>
+
+<!-- Main Content -->
+<section class="section-pad" style="background: var(--bg-light);">
+  <div class="container">
+
+    <!-- Search -->
+    <div class="search-bar-wrap" data-aos="fade-up">
+      <i class="bi bi-search me-2 text-muted"></i>
+      <input type="text" placeholder="Search global resources, databases, platforms, or networks...">
+      <button class="btn btn-success">Search</button>
+    </div>
+
+    <!-- Category Nav -->
+    <div class="category-nav" data-aos="fade-up">
+      <a href="#databases" class="active"><i class="bi bi-database me-1"></i>International Databases</a>
+      <a href="#elearn"><i class="bi bi-laptop me-1"></i>E-Learning Platforms</a>
+      <a href="#networks"><i class="bi bi-diagram-3 me-1"></i>Research Networks</a>
+    </div>
+
+    <!-- Section 1: International Databases -->
+    <div id="databases" class="mb-5">
+      <div class="section-title-bar" data-aos="fade-right">
+        <h3><i class="bi bi-database me-2"></i>International Databases</h3>
+        <p>Access global repositories of agroecology, organic farming, and soil science research</p>
+      </div>
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+          <div class="global-resource-card">
+            <div class="res-icon icon-db"><i class="bi bi-database-check"></i></div>
+            <span class="source-tag">FAO – Rome, Italy</span>
+            <h6>AGRIS – International System for Agricultural Science &amp; Technology</h6>
+            <p>A cooperative system that shares information about agricultural research from over 150 countries. Provides access to 8+ million bibliographic records covering all aspects of agriculture, food, and nutrition.</p>
+            <div class="mt-auto d-flex gap-2 flex-wrap">
+              <a href="https://agris.fao.org" target="_blank" class="btn btn-success btn-sm"><i class="bi bi-box-arrow-up-right me-1"></i>Visit Database</a>
+              <span class="badge bg-success-subtle text-success border border-success-subtle">Free Access</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="global-resource-card">
+            <div class="res-icon icon-db"><i class="bi bi-journal-richtext"></i></div>
+            <span class="source-tag">CGIAR – Global</span>
+            <h6>CGIAR Research Repository – Agroecology &amp; Food Security</h6>
+            <p>Comprehensive repository of research outputs from CGIAR centers including ICRISAT, IRRI, CIMMYT, and CIFOR, covering crop improvement, soil management, water, and climate adaptation.</p>
+            <div class="mt-auto d-flex gap-2 flex-wrap">
+              <a href="https://cgspace.cgiar.org" target="_blank" class="btn btn-success btn-sm"><i class="bi bi-box-arrow-up-right me-1"></i>Visit Database</a>
+              <span class="badge bg-success-subtle text-success border border-success-subtle">Open Access</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+          <div class="global-resource-card">
+            <div class="res-icon icon-db"><i class="bi bi-globe2"></i></div>
+            <span class="source-tag">IFOAM – Bonn, Germany</span>
+            <h6>IFOAM Organics International – Knowledge Base</h6>
+            <p>The global umbrella for organic and agroecological movements. Offers policy documents, research briefs, standards, and case studies from organic farming networks across 100+ countries.</p>
+            <div class="mt-auto d-flex gap-2 flex-wrap">
+              <a href="https://www.ifoam.bio" target="_blank" class="btn btn-success btn-sm"><i class="bi bi-box-arrow-up-right me-1"></i>Visit Resource</a>
+              <span class="badge bg-success-subtle text-success border border-success-subtle">Free Access</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /databases -->
+
+    <!-- Section 2: E-Learning Platforms -->
+    <div id="elearn" class="mb-5">
+      <div class="section-title-bar" data-aos="fade-right">
+        <h3><i class="bi bi-laptop me-2"></i>E-Learning Platforms</h3>
+        <p>Online courses, MOOCs, and digital learning resources on natural farming and sustainable agriculture</p>
+      </div>
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+          <div class="global-resource-card">
+            <div class="res-icon icon-elearn"><i class="bi bi-mortarboard"></i></div>
+            <span class="source-tag">FAO / WHO – UN System</span>
+            <h6>FAO e-Learning Academy – Sustainable Agriculture Courses</h6>
+            <p>Free online courses developed by the Food and Agriculture Organization covering agroecology, food systems, land and water management, and farm-level sustainability across tropical and subtropical contexts.</p>
+            <div class="mt-auto d-flex gap-2 flex-wrap">
+              <a href="https://elearning.fao.org" target="_blank" class="btn btn-primary btn-sm"><i class="bi bi-box-arrow-up-right me-1"></i>Access Courses</a>
+              <span class="badge bg-primary-subtle text-primary border border-primary-subtle">Free / Certified</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="global-resource-card">
+            <div class="res-icon icon-elearn"><i class="bi bi-play-btn"></i></div>
+            <span class="source-tag">SDG Academy – Global</span>
+            <h6>SDG Academy – Food &amp; Agriculture for Sustainable Development</h6>
+            <p>MOOC courses from world-leading universities on sustainable food systems, agroecology policy, climate-smart agriculture, and the nexus between biodiversity and food security. Certificates available.</p>
+            <div class="mt-auto d-flex gap-2 flex-wrap">
+              <a href="https://sdgacademy.org" target="_blank" class="btn btn-primary btn-sm"><i class="bi bi-box-arrow-up-right me-1"></i>Access Courses</a>
+              <span class="badge bg-primary-subtle text-primary border border-primary-subtle">Free / Paid</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+          <div class="global-resource-card">
+            <div class="res-icon icon-elearn"><i class="bi bi-camera-video"></i></div>
+            <span class="source-tag">Wageningen University – Netherlands</span>
+            <h6>Wageningen University MOOC – Organic Agriculture</h6>
+            <p>World-renowned university offering free online courses on organic agriculture, soil ecology, agroforestry, and integrated pest management. Developed in collaboration with FAO and IFOAM.</p>
+            <div class="mt-auto d-flex gap-2 flex-wrap">
+              <a href="https://www.wur.nl/en/education-programmes/online-learning.htm" target="_blank" class="btn btn-primary btn-sm"><i class="bi bi-box-arrow-up-right me-1"></i>Access Courses</a>
+              <span class="badge bg-primary-subtle text-primary border border-primary-subtle">Free Audit</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /elearn -->
+
+    <!-- Section 3: Research Networks -->
+    <div id="networks" class="mb-4">
+      <div class="section-title-bar" data-aos="fade-right">
+        <h3><i class="bi bi-diagram-3 me-2"></i>Research Networks</h3>
+        <p>Global scientific communities, collaborative research alliances, and knowledge-sharing networks</p>
+      </div>
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+          <div class="global-resource-card">
+            <div class="res-icon icon-network"><i class="bi bi-people"></i></div>
+            <span class="source-tag">IPES-Food – Brussels</span>
+            <h6>IPES-Food – International Panel of Experts on Sustainable Food Systems</h6>
+            <p>An independent panel of international experts producing reports and recommendations on food systems transformation, agroecology scaling, and the political economy of sustainable agriculture.</p>
+            <div class="mt-auto d-flex gap-2 flex-wrap">
+              <a href="https://www.ipes-food.org" target="_blank" class="btn btn-warning btn-sm text-dark"><i class="bi bi-box-arrow-up-right me-1"></i>Visit Network</a>
+              <span class="badge bg-warning-subtle text-warning border border-warning-subtle">Open</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="global-resource-card">
+            <div class="res-icon icon-network"><i class="bi bi-graph-up-arrow"></i></div>
+            <span class="source-tag">GIZ – Germany</span>
+            <h6>GIZ – Deutsche Gesellschaft für Internationale Zusammenarbeit: Agroecology Hub</h6>
+            <p>Germany's international development agency runs collaborative agroecology research programs in South Asia, Africa, and Latin America. Key partner of IGGAARL in Indo-German agricultural collaboration.</p>
+            <div class="mt-auto d-flex gap-2 flex-wrap">
+              <a href="https://www.giz.de/en/topics/agricultural_sector.html" target="_blank" class="btn btn-warning btn-sm text-dark"><i class="bi bi-box-arrow-up-right me-1"></i>Visit Network</a>
+              <span class="badge bg-warning-subtle text-warning border border-warning-subtle">Partner</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+          <div class="global-resource-card">
+            <div class="res-icon icon-network"><i class="bi bi-tree"></i></div>
+            <span class="source-tag">ICRAF – Nairobi / Global</span>
+            <h6>World Agroforestry (ICRAF) – Research &amp; Knowledge Network</h6>
+            <p>Leading global center for agroforestry research. Publishes open-access data, tools, and methodologies for integrating trees into farming systems for ecological and livelihood benefits.</p>
+            <div class="mt-auto d-flex gap-2 flex-wrap">
+              <a href="https://www.worldagroforestry.org" target="_blank" class="btn btn-warning btn-sm text-dark"><i class="bi bi-box-arrow-up-right me-1"></i>Visit Network</a>
+              <span class="badge bg-warning-subtle text-warning border border-warning-subtle">Open Access</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /networks -->
+
+    <!-- CTA Banner -->
+    <div class="cta-banner" data-aos="fade-up">
+      <i class="bi bi-link-45deg fs-1 mb-2 d-block" style="color:var(--accent);"></i>
+      <h4 class="fw-700 mb-2">Know a Great Resource We Missed?</h4>
+      <p class="mb-4" style="color:rgba(255,255,255,.85); max-width:500px; margin:0 auto 1.5rem;">Help us grow this repository. Submit a link to any global database, e-learning platform, or research network relevant to Natural Farming or Agroecology.</p>
+      <a href="mailto:iggaarl@ryss.ap.gov.in?subject=Global Resource Suggestion" class="btn btn-light btn-lg px-5 fw-600" style="color:var(--primary-dark);">
+        <i class="bi bi-envelope-plus me-2"></i>Submit a Resource
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <div class="footer-brand">
+          <img src="../assets/img/logo.png" alt="IGGAARL" style="height:52px; filter:brightness(0) invert(1);">
+          <p>IGGAARL Campus, Pulivendula, YSR Kadapa, Andhra Pradesh – 516390, India</p>
+          <p><i class="bi bi-envelope me-2"></i>iggaarl@ryss.ap.gov.in</p>
+        </div>
+        <div class="footer-social">
+          <a href="https://x.com/iggaarl" target="_blank"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://www.instagram.com/iggaarl" target="_blank"><i class="bi bi-instagram"></i></a>
+          <a href="https://linkedin.com/company/iggaarl" target="_blank"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="library.html">Library</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="news-events.html">News &amp; Events</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-col">
+          <h5>Policies</h5>
+          <ul>
+            <li><a href="rti.html">RTI</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="disclaimers.html">Disclaimers</a></li>
+            <li><a href="terms-conditions.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <span>&copy; 2025 IGGAARL. All Rights Reserved.</span>
+    <span><a href="disclaimers.html">Disclaimers</a> | <a href="terms-conditions.html">Terms</a></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery – IGGAARL</title>
+  <link rel="icon" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .gallery-filter { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 2rem; }
+    .filter-btn { padding: 8px 22px; border: 2px solid var(--primary); border-radius: 30px; background: transparent; color: var(--primary); font-weight: 600; cursor: pointer; transition: all .3s; font-size: .9rem; }
+    .filter-btn.active, .filter-btn:hover { background: var(--primary); color: #fff; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+    .gallery-item { position: relative; border-radius: 12px; overflow: hidden; cursor: pointer; box-shadow: 0 4px 18px rgba(0,0,0,.12); transition: transform .3s; }
+    .gallery-item:hover { transform: translateY(-6px); }
+    .gallery-item img { width: 100%; height: 230px; object-fit: cover; display: block; transition: transform .4s; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(27,67,50,.85) 0%, transparent 60%); opacity: 0; transition: opacity .3s; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.2rem; }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay h6 { color: #fff; font-weight: 700; margin-bottom: 4px; }
+    .gallery-overlay span { color: rgba(255,255,255,.75); font-size: .82rem; }
+    .gallery-overlay .zoom-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -80%); font-size: 2rem; color: #fff; opacity: .9; }
+    .category-tag { display: inline-block; padding: 3px 10px; background: var(--accent); color: #fff; border-radius: 20px; font-size: .75rem; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .5px; }
+    /* Lightbox */
+    .lightbox-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 9999; justify-content: center; align-items: center; }
+    .lightbox-overlay.active { display: flex; }
+    .lightbox-img { max-width: 90vw; max-height: 85vh; border-radius: 8px; box-shadow: 0 8px 40px rgba(0,0,0,.5); }
+    .lightbox-close { position: absolute; top: 20px; right: 28px; color: #fff; font-size: 2.2rem; cursor: pointer; line-height: 1; }
+    .lightbox-caption { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); color: #fff; text-align: center; font-size: .95rem; }
+  </style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader"><div class="preloader-inner"><div class="preloader-spinner"></div><div class="preloader-text">IGGAARL</div></div></div>
+<div class="scroll-top" id="scrollTop"><i class="bi bi-arrow-up-short"></i></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <i class="bi bi-x-lg menu-close" id="menuClose"></i>
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="our-leaders.html">Our Mentors</a></li>
+    <li><a href="library.html">Library</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="login.html">Sign In</a></li>
+  </ul>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span><i class="bi bi-geo-alt-fill me-1"></i>Pulivendula, YSR Kadapa, Andhra Pradesh</span>
+        <div class="top-bar-links">
+          <a href="Calendar.html"><i class="bi bi-calendar-check me-1"></i>Calendar</a>
+          <a href="podcast.html"><i class="bi bi-broadcast-pin me-1"></i>Podcast</a>
+          <a href="webinar.html"><i class="bi bi-laptop me-1"></i>Webinar</a>
+          <a href="login.html" class="btn btn-success btn-sm"><i class="bi bi-person-circle me-1"></i>Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="header-main">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="../index.html"><img src="../assets/img/logo.png" alt="IGGAARL" class="logo-img"></a>
+        <nav class="main-nav d-none d-xl-flex">
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Home</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">About</a></li>
+              <li><a class="dropdown-item" href="our-leaders.html">Our Mentors</a></li>
+              <li><a class="dropdown-item" href="../index.html#partners">Our Partners</a></li>
+            </ul>
+          </div>
+          <a class="nav-link" href="../index.html#academics">Academics</a>
+          <a class="nav-link" href="../index.html#research">Research</a>
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Resources</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="library.html">Library</a></li>
+              <li><a class="dropdown-item" href="research-library.html">Publications</a></li>
+              <li><a class="dropdown-item" href="global-library.html">Global Resources</a></li>
+              <li><a class="dropdown-item" href="success-stories.html">Success Stories</a></li>
+              <li><a class="dropdown-item" href="reports.html">Annual Reports</a></li>
+            </ul>
+          </div>
+          <a class="nav-link" href="news-events.html">News &amp; Events</a>
+          <a class="nav-link active" href="gallery.html">Gallery</a>
+        </nav>
+        <button class="navbar-toggler d-xl-none" id="mobileMenuBtn"><i class="bi bi-list fs-1" style="color:var(--primary)"></i></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Page Banner -->
+<section class="page-banner" style="background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%); padding: 80px 0; text-align:center; color:#fff;">
+  <div class="container">
+    <nav aria-label="breadcrumb" style="justify-content:center; display:flex; margin-bottom:.8rem;">
+      <ol class="breadcrumb" style="background:transparent; margin:0; padding:0;">
+        <li class="breadcrumb-item"><a href="../index.html" style="color:rgba(255,255,255,.75);">Home</a></li>
+        <li class="breadcrumb-item active" style="color:#fff;">Gallery</li>
+      </ol>
+    </nav>
+    <h1 class="display-5 fw-bold mb-2">Photo Gallery</h1>
+    <p class="lead" style="color:rgba(255,255,255,.85); max-width:600px; margin:0 auto;">Capturing moments of learning, research, and transformation at IGGAARL</p>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section class="section-pad" style="background: var(--bg-light);">
+  <div class="container">
+
+    <!-- Filter Buttons -->
+    <div class="gallery-filter" data-aos="fade-up">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="campus">Campus</button>
+      <button class="filter-btn" data-filter="visitors">Visitors</button>
+      <button class="filter-btn" data-filter="field-visit">Field Visit</button>
+      <button class="filter-btn" data-filter="classroom">Classroom</button>
+      <button class="filter-btn" data-filter="field-classes">Field Classes</button>
+      <button class="filter-btn" data-filter="farm-models">Farm Models</button>
+      <button class="filter-btn" data-filter="labs">Labs</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid" id="galleryGrid">
+
+      <!-- Item 1 -->
+      <div class="gallery-item" data-category="field-visit" data-aos="zoom-in" data-aos-delay="50" onclick="openLightbox('../assets/img/gallery/field-1.jpg','Field Demonstration – Natural Pest Management','Field Visit')">
+        <img src="../assets/img/gallery/field-1.jpg" alt="Field Demonstration">
+        <div class="gallery-overlay">
+          <i class="bi bi-zoom-in zoom-icon"></i>
+          <span class="category-tag">Field Visit</span>
+          <h6>Natural Pest Management Demo</h6>
+          <span><i class="bi bi-geo-alt me-1"></i>IGGAARL Demonstration Farm</span>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="gallery-item" data-category="field-visit" data-aos="zoom-in" data-aos-delay="100" onclick="openLightbox('../assets/img/gallery/field-2.jpg','Soil Health Assessment – Research Team','Field Visit')">
+        <img src="../assets/img/gallery/field-2.jpg" alt="Soil Health Assessment">
+        <div class="gallery-overlay">
+          <i class="bi bi-zoom-in zoom-icon"></i>
+          <span class="category-tag">Field Visit</span>
+          <h6>Soil Health Assessment</h6>
+          <span><i class="bi bi-geo-alt me-1"></i>Research Plots, Block A</span>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="gallery-item" data-category="field-visit" data-aos="zoom-in" data-aos-delay="150" onclick="openLightbox('../assets/img/gallery/field-3.jpg','Zero-Budget Natural Farming Field Tour','Field Visit')">
+        <img src="../assets/img/gallery/field-3.jpg" alt="ZBNF Field Tour">
+        <div class="gallery-overlay">
+          <i class="bi bi-zoom-in zoom-icon"></i>
+          <span class="category-tag">Field Visit</span>
+          <h6>ZBNF Field Tour</h6>
+          <span><i class="bi bi-geo-alt me-1"></i>Pulivendula, YSR Kadapa</span>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="gallery-item" data-category="farm-models" data-aos="zoom-in" data-aos-delay="100" onclick="openLightbox('../assets/img/gallery/field-4.jpg','Integrated Farm Model – Multi-Crop System','Farm Models')">
+        <img src="../assets/img/gallery/field-4.jpg" alt="Integrated Farm Model">
+        <div class="gallery-overlay">
+          <i class="bi bi-zoom-in zoom-icon"></i>
+          <span class="category-tag">Farm Models</span>
+          <h6>Integrated Multi-Crop Farm Model</h6>
+          <span><i class="bi bi-geo-alt me-1"></i>IGGAARL Model Farm</span>
+        </div>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="gallery-item" data-category="farm-models" data-aos="zoom-in" data-aos-delay="150" onclick="openLightbox('../assets/img/gallery/field-5.jpeg','Agro-Forestry Integration Model','Farm Models')">
+        <img src="../assets/img/gallery/field-5.jpeg" alt="Agro-Forestry">
+        <div class="gallery-overlay">
+          <i class="bi bi-zoom-in zoom-icon"></i>
+          <span class="category-tag">Farm Models</span>
+          <h6>Agro-Forestry Integration</h6>
+          <span><i class="bi bi-geo-alt me-1"></i>Green Campus, IGGAARL</span>
+        </div>
+      </div>
+
+      <!-- Item 6 -->
+      <div class="gallery-item" data-category="labs" data-aos="zoom-in" data-aos-delay="100" onclick="openLightbox('../assets/img/gallery/research.jpg','Soil & Microbiome Research Laboratory','Labs')">
+        <img src="../assets/img/gallery/research.jpg" alt="Research Laboratory">
+        <div class="gallery-overlay">
+          <i class="bi bi-zoom-in zoom-icon"></i>
+          <span class="category-tag">Labs</span>
+          <h6>Soil &amp; Microbiome Research Lab</h6>
+          <span><i class="bi bi-geo-alt me-1"></i>Research Wing, IGGAARL</span>
+        </div>
+      </div>
+
+      <!-- Item 7 -->
+      <div class="gallery-item" data-category="labs" data-aos="zoom-in" data-aos-delay="150" onclick="openLightbox('../assets/img/gallery/research-1.jpg','Bio-Input Preparation & Analysis Lab','Labs')">
+        <img src="../assets/img/gallery/research-1.jpg" alt="Bio-Input Lab">
+        <div class="gallery-overlay">
+          <i class="bi bi-zoom-in zoom-icon"></i>
+          <span class="category-tag">Labs</span>
+          <h6>Bio-Input Preparation Lab</h6>
+          <span><i class="bi bi-geo-alt me-1"></i>Science Block, IGGAARL</span>
+        </div>
+      </div>
+
+      <!-- Item 8 -->
+      <div class="gallery-item" data-category="classroom" data-aos="zoom-in" data-aos-delay="100" onclick="openLightbox('../assets/img/class-1.jpg','Interactive Classroom Session – Agroecology','Classroom')">
+        <img src="../assets/img/class-1.jpg" alt="Classroom Session">
+        <div class="gallery-overlay">
+          <i class="bi bi-zoom-in zoom-icon"></i>
+          <span class="category-tag">Classroom</span>
+          <h6>Agroecology – Interactive Session</h6>
+          <span><i class="bi bi-geo-alt me-1"></i>Seminar Hall, IGGAARL</span>
+        </div>
+      </div>
+
+      <!-- Item 9 -->
+      <div class="gallery-item" data-category="classroom" data-aos="zoom-in" data-aos-delay="150" onclick="openLightbox('../assets/img/class-2.jpg','Workshop on Natural Farming Techniques','Classroom')">
+        <img src="../assets/img/class-2.jpg" alt="Workshop Session">
+        <div class="gallery-overlay">
+          <i class="bi bi-zoom-in zoom-icon"></i>
+          <span class="category-tag">Classroom</span>
+          <h6>Natural Farming Techniques Workshop</h6>
+          <span><i class="bi bi-geo-alt me-1"></i>Training Hall, IGGAARL</span>
+        </div>
+      </div>
+
+      <!-- Item 10 -->
+      <div class="gallery-item" data-category="field-classes" data-aos="zoom-in" data-aos-delay="100" onclick="openLightbox('../assets/img/gallery/training-1.jpg','Hands-on Field Training – Jeevamrut Preparation','Field Classes')">
+        <img src="../assets/img/gallery/training-1.jpg" alt="Field Training">
+        <div class="gallery-overlay">
+          <i class="bi bi-zoom-in zoom-icon"></i>
+          <span class="category-tag">Field Classes</span>
+          <h6>Jeevamrut Preparation – Field Class</h6>
+          <span><i class="bi bi-geo-alt me-1"></i>IGGAARL Demo Plot</span>
+        </div>
+      </div>
+
+      <!-- Item 11 -->
+      <div class="gallery-item" data-category="field-classes" data-aos="zoom-in" data-aos-delay="150" onclick="openLightbox('../assets/img/gallery/training-2.jpg','Composting & Bio-Inputs Field Class','Field Classes')">
+        <img src="../assets/img/gallery/training-2.jpg" alt="Composting Class">
+        <div class="gallery-overlay">
+          <i class="bi bi-zoom-in zoom-icon"></i>
+          <span class="category-tag">Field Classes</span>
+          <h6>Composting &amp; Bio-Inputs Class</h6>
+          <span><i class="bi bi-geo-alt me-1"></i>Organic Unit, IGGAARL</span>
+        </div>
+      </div>
+
+      <!-- Item 12 -->
+      <div class="gallery-item" data-category="visitors" data-aos="zoom-in" data-aos-delay="100" onclick="openLightbox('../assets/img/gallery/training-3.jpg','German Delegation Visit – Indo-German Exchange','Visitors')">
+        <img src="../assets/img/gallery/training-3.jpg" alt="Visitor Delegation">
+        <div class="gallery-overlay">
+          <i class="bi bi-zoom-in zoom-icon"></i>
+          <span class="category-tag">Visitors</span>
+          <h6>German Delegation – Knowledge Exchange</h6>
+          <span><i class="bi bi-geo-alt me-1"></i>IGGAARL Campus</span>
+        </div>
+      </div>
+
+      <!-- Item 13 -->
+      <div class="gallery-item" data-category="visitors" data-aos="zoom-in" data-aos-delay="150" onclick="openLightbox('../assets/img/gallery/research-2.jpg','International Research Scholars Visit','Visitors')">
+        <img src="../assets/img/gallery/research-2.jpg" alt="Research Scholars">
+        <div class="gallery-overlay">
+          <i class="bi bi-zoom-in zoom-icon"></i>
+          <span class="category-tag">Visitors</span>
+          <h6>International Research Scholars Visit</h6>
+          <span><i class="bi bi-geo-alt me-1"></i>Research Centre, IGGAARL</span>
+        </div>
+      </div>
+
+      <!-- Item 14 -->
+      <div class="gallery-item" data-category="campus" data-aos="zoom-in" data-aos-delay="100" onclick="openLightbox('../assets/img/class-3.jpg','IGGAARL Green Campus – Aerial View','Campus')">
+        <img src="../assets/img/class-3.jpg" alt="Campus Aerial View">
+        <div class="gallery-overlay">
+          <i class="bi bi-zoom-in zoom-icon"></i>
+          <span class="category-tag">Campus</span>
+          <h6>IGGAARL Green Campus</h6>
+          <span><i class="bi bi-geo-alt me-1"></i>Pulivendula, YSR Kadapa</span>
+        </div>
+      </div>
+
+      <!-- Item 15 -->
+      <div class="gallery-item" data-category="campus" data-aos="zoom-in" data-aos-delay="150" onclick="openLightbox('../assets/img/academy.jpeg','Academy Main Building & Entrance','Campus')">
+        <img src="../assets/img/academy.jpeg" alt="Academy Building">
+        <div class="gallery-overlay">
+          <i class="bi bi-zoom-in zoom-icon"></i>
+          <span class="category-tag">Campus</span>
+          <h6>Academy Main Building</h6>
+          <span><i class="bi bi-geo-alt me-1"></i>IGGAARL Campus, Pulivendula</span>
+        </div>
+      </div>
+
+    </div><!-- /gallery-grid -->
+
+    <!-- Load More -->
+    <div class="text-center mt-5" data-aos="fade-up">
+      <button class="btn btn-outline-success btn-lg px-5">
+        <i class="bi bi-images me-2"></i>Load More Photos
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightbox(event)">
+  <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <div class="footer-brand">
+          <img src="../assets/img/logo.png" alt="IGGAARL" style="height:52px; filter:brightness(0) invert(1);">
+          <p>IGGAARL Campus, Pulivendula, YSR Kadapa, Andhra Pradesh – 516390, India</p>
+          <p><i class="bi bi-envelope me-2"></i>iggaarl@ryss.ap.gov.in</p>
+        </div>
+        <div class="footer-social">
+          <a href="https://x.com/iggaarl" target="_blank"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://www.instagram.com/iggaarl" target="_blank"><i class="bi bi-instagram"></i></a>
+          <a href="https://linkedin.com/company/iggaarl" target="_blank"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="library.html">Library</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="news-events.html">News &amp; Events</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-col">
+          <h5>Policies</h5>
+          <ul>
+            <li><a href="rti.html">RTI</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="disclaimers.html">Disclaimers</a></li>
+            <li><a href="terms-conditions.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <span>&copy; 2025 IGGAARL. All Rights Reserved.</span>
+    <span><a href="disclaimers.html">Disclaimers</a> | <a href="terms-conditions.html">Terms</a></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+  // Filter logic
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const filter = this.dataset.filter;
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        if (filter === 'all' || item.dataset.category === filter) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Lightbox
+  function openLightbox(src, caption, category) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightboxCaption').innerHTML = '<span style="background:var(--accent);padding:3px 12px;border-radius:20px;font-size:.8rem;margin-bottom:6px;display:inline-block;">' + category + '</span><br>' + caption;
+    document.getElementById('lightboxOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(e) {
+    if (!e || e.target !== document.getElementById('lightboxImg')) {
+      document.getElementById('lightboxOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>

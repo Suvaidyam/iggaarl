@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IGGAARL – Indo-German Global Academy for Agroecology Research and Learning</title>
+  <meta name="description" content="IGGAARL – A global platform for Natural Farming, agroecology research, knowledge exchange and capacity building.">
+
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Vendor -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+
+  <!-- Style -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    /* Hero overlay text */
+    .hero-carousel { position: relative; }
+    .carousel-item { position: relative; }
+    .carousel-item::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(27,67,50,0.62) 0%, rgba(45,106,79,0.35) 70%, transparent 100%);
+    }
+    .hero-caption { z-index: 10; }
+    /* Partners strip */
+    .owl-carousel .item { display: flex; align-items: center; justify-content: center; height: 80px; }
+    .owl-carousel .item img { max-height: 60px; object-fit: contain; filter: grayscale(50%); transition: 0.3s; }
+    .owl-carousel .item img:hover { filter: none; }
+  </style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-spinner"></div>
+    <div class="preloader-text">IGGAARL</div>
+  </div>
+</div>
+
+<!-- Scroll Top -->
+<div class="scroll-top" id="scrollTop"><i class="bi bi-arrow-up-short"></i></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <i class="bi bi-x-lg menu-close" id="menuClose"></i>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#academics">Academics</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="pages/new_library.html" target="_top">Library</a></li>
+    <li><a href="pages/research-library.html" target="_top">Publications</a></li>
+    <li><a href="pages/global-library.html" target="_top">Global Resources</a></li>
+    <li><a href="#news-events">News & Events</a></li>
+    <li><a href="pages/gallery.html" target="_top">Gallery</a></li>
+    <li><a href="pages/our-leaders.html" target="_top">Our Mentors</a></li>
+    <li><a href="pages/podcast.html" target="_top">Podcast</a></li>
+    <li><a href="pages/webinar.html" target="_top">Webinar</a></li>
+    <li><a href="pages/login.html" target="_top">Sign In</a></li>
+  </ul>
+</div>
+
+<!-- ===== SITE HEADER ===== -->
+<header class="site-header">
+  <!-- Top Bar -->
+  <div class="header-top">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-geo-alt-fill me-1"></i>
+          <span>Pulivendula, YSR Kadapa, Andhra Pradesh – India</span>
+        </div>
+        <div class="top-bar-links">
+          <a href="pages/Calendar.html"><i class="bi bi-calendar-check me-1"></i>Calendar</a>
+          <a href="pages/podcast.html"><i class="bi bi-broadcast-pin me-1"></i>Podcast</a>
+          <a href="pages/webinar.html"><i class="bi bi-laptop me-1"></i>Webinar</a>
+          <div class="dropdown d-inline-block">
+            <button class="btn btn-outline-light btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+              <i class="bi bi-megaphone me-1"></i>Announcements
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" style="min-width:240px;">
+              <li><h6 class="dropdown-header">Latest Announcements</h6></li>
+              <li><a class="dropdown-item" href="#">Admissions open for 2025-26 batch</a></li>
+              <li><a class="dropdown-item" href="#">International Agroecology Webinar – May 2025</a></li>
+              <li><a class="dropdown-item" href="#">New Research Publications Available</a></li>
+            </ul>
+          </div>
+          <div class="dropdown d-inline-block">
+            <button class="btn btn-outline-light btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+              <i class="bi bi-globe2 me-1"></i>Language
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#">English</a></li>
+              <li><a class="dropdown-item" href="#">Telugu</a></li>
+              <li><a class="dropdown-item" href="#">German</a></li>
+            </ul>
+          </div>
+          <a href="pages/login.html" class="btn btn-success btn-sm"><i class="bi bi-person-circle me-1"></i>Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <div class="header-main">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <!-- Logo -->
+        <a href="index.html">
+          <img src="assets/img/logo.png" alt="IGGAARL Logo" class="logo-img">
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="main-nav d-none d-xl-flex">
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Home</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="pages/about.html">About</a></li>
+              <li><a class="dropdown-item" href="pages/our-leaders.html">Our Mentors</a></li>
+              <li><a class="dropdown-item" href="#partners">Our Partners</a></li>
+            </ul>
+          </div>
+          <a class="nav-link" href="#academics">Academics</a>
+          <a class="nav-link" href="#research">Research</a>
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Resources</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="pages/library.html">Library</a></li>
+              <li><a class="dropdown-item" href="pages/research-library.html">Publications</a></li>
+              <li><a class="dropdown-item" href="pages/global-library.html">Global Resources</a></li>
+              <li><a class="dropdown-item" href="pages/success-stories.html">Success Stories</a></li>
+              <li><a class="dropdown-item" href="pages/reports.html">Annual Reports</a></li>
+            </ul>
+          </div>
+          <a class="nav-link" href="#news-events">News &amp; Events</a>
+          <a class="nav-link" href="pages/gallery.html">Gallery</a>
+        </nav>
+
+        <!-- Mobile Hamburger -->
+        <button class="navbar-toggler d-xl-none" id="mobileMenuBtn">
+          <i class="bi bi-list fs-1" style="color: var(--primary);"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO CAROUSEL ===== -->
+<section class="hero-section">
+  <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel" data-bs-interval="5000">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="4"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="assets/img/1hero-bg.jpg" alt="Natural Farming Fields">
+        <div class="hero-caption">
+          <h1>Cultivating Knowledge for a Sustainable Future</h1>
+          <p>Indo-German Global Academy for Agroecology Research and Learning</p>
+          <a href="pages/about.html" class="btn-hero">Discover IGGAARL</a>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="assets/img/2hero-bg.jpg" alt="Research Fields">
+        <div class="hero-caption">
+          <h1>Advancing Natural Farming Through Science</h1>
+          <p>Participatory research with over 1,000 Farmer Scientists and Mentors</p>
+          <a href="pages/about-research.html" class="btn-hero">Explore Research</a>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="assets/img/3hero-bg.jpg" alt="Academy Learning">
+        <div class="hero-caption">
+          <h1>World-Class Agroecology Education</h1>
+          <p>UG, PG &amp; Certificate Programs rooted in experiential learning</p>
+          <a href="pages/library.html" class="btn-hero">Explore Academics</a>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="assets/img/4hero-bg.jpg" alt="Farmer Success">
+        <div class="hero-caption">
+          <h1>Empowering Farmers, Enriching Lives</h1>
+          <p>Building climate-resilient livelihoods through agroecological innovation</p>
+          <a href="pages/success-stories.html" class="btn-hero">Success Stories</a>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="assets/img/5hero-bg.jpg" alt="Global Collaboration">
+        <div class="hero-caption">
+          <h1>A Global Hub for Sustainable Agriculture</h1>
+          <p>Connecting farmers, researchers, and policymakers worldwide</p>
+          <a href="pages/global-library.html" class="btn-hero">Global Resources</a>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <i class="bi bi-chevron-left"></i><span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <i class="bi bi-chevron-right"></i><span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</section>
+
+<main>
+
+<!-- ===== ABOUT SECTION ===== -->
+<section id="about" class="section about-section">
+  <div class="container">
+    <div class="row gy-5 align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="about-img-wrap">
+          <img src="assets/img/about-us-1.jpg" alt="About IGGAARL">
+          <div class="about-badge">Est. 2022</div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="about-text ps-lg-4">
+          <div class="section-title text-start mb-4">
+            <span class="label">About Us</span>
+            <h2>Welcome to IGGAARL</h2>
+          </div>
+          <p>The <strong>Indo-German Global Academy for Agroecology Research and Learning (IGGAARL)</strong> is a collaborative initiative between the Government of Andhra Pradesh and the Government of Germany to advance agroecology research and learning.</p>
+          <p>IGGAARL serves as a global hub for knowledge exchange, capacity building, and innovation in agroecology, with a focus on sustainable farming practices and climate resilience.</p>
+          <ul class="highlight-list">
+            <li>Global platform for knowledge exchange in Natural Farming</li>
+            <li>Capacity building for farmers, researchers, and policymakers</li>
+            <li>Bridging traditional wisdom with modern agroecological science</li>
+            <li>Indo-German bilateral collaboration for sustainable agriculture</li>
+          </ul>
+          <div class="d-flex gap-3 mt-4">
+            <a href="pages/about.html" class="btn-primary-custom">Learn More</a>
+            <a href="pages/our-leaders.html" class="btn-outline-custom">Our Leaders</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="100">
+        <div class="stat-item">
+          <div class="stat-number"><span data-count="1000" data-suffix="+">0</span></div>
+          <div class="stat-label">Farmer Scientists</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="200">
+        <div class="stat-item">
+          <div class="stat-number"><span data-count="50" data-suffix="+">0</span></div>
+          <div class="stat-label">Research Partners</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="300">
+        <div class="stat-item">
+          <div class="stat-number"><span data-count="200" data-suffix="+">0</span></div>
+          <div class="stat-label">Publications</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="400">
+        <div class="stat-item">
+          <div class="stat-number"><span data-count="13" data-suffix="">0</span></div>
+          <div class="stat-label">Partner Institutions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACADEMICS SECTION ===== -->
+<section id="academics" class="section academics-section">
+  <div class="container">
+    <div class="section-title" data-aos="fade-up">
+      <span class="label">Academic Programs</span>
+      <h2>Academics</h2>
+      <p>Academy offers three programs tailored to meet the needs of every learner — from foundational to advanced agroecology education.</p>
+    </div>
+    <div class="row gy-4">
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <a href="pages/library.html" class="text-decoration-none">
+          <div class="program-card card-green">
+            <div class="card-icon"><i class="bi bi-mortarboard"></i></div>
+            <h4>Under Graduation</h4>
+            <p>Experiential learning courses combining classroom sessions, field classes, online learning, and hands-on practice. Field-based evaluations at regular intervals strengthen real-world competency.</p>
+            <div class="mt-3 d-flex align-items-center gap-2" style="color: var(--primary); font-size: 0.85rem; font-weight: 600;">
+              <span>Explore Courses</span><i class="bi bi-arrow-right"></i>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <a href="pages/library.html" class="text-decoration-none">
+          <div class="program-card card-amber">
+            <div class="card-icon"><i class="bi bi-mortarboard-fill"></i></div>
+            <h4>Post Graduation</h4>
+            <p>Advanced courses targeted to enhance learnings of graduates with an agroecology background. Combines classroom, field, and own-field learning for deep specialisation.</p>
+            <div class="mt-3 d-flex align-items-center gap-2" style="color: var(--accent); font-size: 0.85rem; font-weight: 600;">
+              <span>Explore Courses</span><i class="bi bi-arrow-right"></i>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <a href="pages/library.html" class="text-decoration-none">
+          <div class="program-card card-teal">
+            <div class="card-icon">
+              <img src="assets/img/certificate.png" alt="Certificate" width="32">
+            </div>
+            <h4>Certificate Program</h4>
+            <p>Short-duration hybrid learning courses — self-paced or scheduled — for farmers, practitioners, and professionals seeking foundational or skill-specific agroecology knowledge.</p>
+            <div class="mt-3 d-flex align-items-center gap-2" style="color: #40916c; font-size: 0.85rem; font-weight: 600;">
+              <span>Explore Courses</span><i class="bi bi-arrow-right"></i>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESEARCH SECTION ===== -->
+<section id="research" class="section research-section" style="background: var(--bg-light);">
+  <div class="container">
+    <div class="row gy-5 align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="research-highlight">
+          <img src="assets/img/gallery/research.png" alt="Research at IGGAARL">
+          <span class="overlay-tag">Research &amp; Innovation</span>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="ps-lg-4">
+          <div class="section-title text-start mb-4">
+            <span class="label">Research</span>
+            <h2>Research Collaborations</h2>
+          </div>
+          <p>The Academy's research focuses on generating robust, science-based evidence on Natural Farming and agroecological practices, with emphasis on sustainability, farmer empowerment, and climate resilience.</p>
+          <p>Academy researchers, together with nearly 1,000 Farmer Scientists, Farmer Mentors, and interns, are involved in participatory research across five major research categories:</p>
+          <div class="research-categories">
+            <div class="research-cat-item">
+              <div class="research-cat-icon"><i class="bi bi-flower1"></i></div>
+              <div class="research-cat-text">
+                <h6>ICAR Institutes Initiatives</h6>
+                <p>Collaborative research with Indian Council of Agricultural Research</p>
+              </div>
+            </div>
+            <div class="research-cat-item">
+              <div class="research-cat-icon"><i class="bi bi-building"></i></div>
+              <div class="research-cat-text">
+                <h6>State Agricultural Universities</h6>
+                <p>Partnerships with SAUs for localised agroecology research</p>
+              </div>
+            </div>
+            <div class="research-cat-item">
+              <div class="research-cat-icon"><i class="bi bi-globe-americas"></i></div>
+              <div class="research-cat-text">
+                <h6>International Collaborations</h6>
+                <p>Joint research with Wageningen, PIK, University of Reading &amp; more</p>
+              </div>
+            </div>
+            <div class="research-cat-item">
+              <div class="research-cat-icon"><i class="bi bi-people-fill"></i></div>
+              <div class="research-cat-text">
+                <h6>Farmer-Led Innovation</h6>
+                <p>Participatory research that strengthens farmer-led innovation</p>
+              </div>
+            </div>
+          </div>
+          <a href="pages/about-research.html" class="btn-primary-custom mt-4">Read More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWS & EVENTS ===== -->
+<section id="news-events" class="section news-events-section">
+  <div class="container">
+    <!-- News -->
+    <div class="section-title" data-aos="fade-up">
+      <span class="label">Latest Updates</span>
+      <h2>News</h2>
+    </div>
+    <div class="row gy-4">
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="news-card">
+          <div class="news-img">
+            <img src="assets/img/news-1.jpg" alt="News">
+            <span class="news-category">Research</span>
+          </div>
+          <div class="news-body">
+            <div class="news-date"><i class="bi bi-calendar3 me-1"></i>April 10, 2025</div>
+            <h5>IGGAARL Publishes Groundbreaking Study on Soil Health in Natural Farming</h5>
+            <p>New research findings demonstrate significant improvement in soil biodiversity under Natural Farming practices across Andhra Pradesh.</p>
+            <a href="pages/news-events.html" class="read-link">Read More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="news-card">
+          <div class="news-img">
+            <img src="assets/img/news-2.jpg" alt="News">
+            <span class="news-category">Academics</span>
+          </div>
+          <div class="news-body">
+            <div class="news-date"><i class="bi bi-calendar3 me-1"></i>March 25, 2025</div>
+            <h5>New Certificate Program on Water Conservation in Natural Farming Launched</h5>
+            <p>IGGAARL introduces a short-course on water-smart agricultural practices for farmers and practitioners.</p>
+            <a href="pages/news-events.html" class="read-link">Read More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="news-card">
+          <div class="news-img">
+            <img src="assets/img/news-3.jpg" alt="News">
+            <span class="news-category">Partnership</span>
+          </div>
+          <div class="news-body">
+            <div class="news-date"><i class="bi bi-calendar3 me-1"></i>March 12, 2025</div>
+            <h5>IGGAARL Signs MoU with Wageningen University for Joint Research</h5>
+            <p>A landmark collaboration strengthening international agroecology research and faculty/student exchange.</p>
+            <a href="pages/news-events.html" class="read-link">Read More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-5" style="border-color: var(--border-color);">
+
+    <!-- Events -->
+    <div class="section-title" data-aos="fade-up">
+      <span class="label">Calendar</span>
+      <h2>Events</h2>
+    </div>
+    <div class="row gy-4">
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="event-card">
+          <div class="event-date-box"><div class="day">15</div><div class="month">May</div></div>
+          <div class="event-body">
+            <h6>International Agroecology Symposium 2025</h6>
+            <p>A three-day symposium bringing together researchers, farmers, and policymakers from 20+ countries.</p>
+            <div class="event-meta"><i class="bi bi-geo-alt"></i>IGGAARL Campus, Pulivendula &nbsp; <i class="bi bi-clock"></i>9:00 AM – 5:00 PM</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="150">
+        <div class="event-card">
+          <div class="event-date-box"><div class="day">22</div><div class="month">May</div></div>
+          <div class="event-body">
+            <h6>Natural Farming Field Day – Kharif Season 2025</h6>
+            <p>Hands-on field demonstration of crop management practices in Natural Farming plots.</p>
+            <div class="event-meta"><i class="bi bi-geo-alt"></i>Research Farm, AP &nbsp; <i class="bi bi-clock"></i>7:00 AM – 1:00 PM</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="event-card">
+          <div class="event-date-box"><div class="day">05</div><div class="month">Jun</div></div>
+          <div class="event-body">
+            <h6>World Environment Day – Special Lecture Series</h6>
+            <p>Expert lectures on biodiversity conservation and climate resilience in agroecological systems.</p>
+            <div class="event-meta"><i class="bi bi-geo-alt"></i>IGGAARL Auditorium &nbsp; <i class="bi bi-clock"></i>10:00 AM – 4:00 PM</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="250">
+        <div class="event-card">
+          <div class="event-date-box"><div class="day">20</div><div class="month">Jun</div></div>
+          <div class="event-body">
+            <h6>Online Webinar: Farmer Scientist Network Annual Meet 2025</h6>
+            <p>Annual gathering of Farmer Scientists to share findings and learnings from participatory research.</p>
+            <div class="event-meta"><i class="bi bi-laptop"></i>Online &nbsp; <i class="bi bi-clock"></i>3:00 PM – 6:00 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <a href="pages/events.html" class="btn-primary-custom">View All Events</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PARTNERS ===== -->
+<section id="partners" class="section partners-section" style="background: var(--bg-light);">
+  <div class="container">
+    <div class="section-title" data-aos="fade-up">
+      <span class="label">Collaboration</span>
+      <h2>Our Partners</h2>
+      <p>Building bridges between science, policy, and practice through strategic partnerships</p>
+    </div>
+    <div class="owl-carousel owl-theme">
+      <div class="item"><img src="assets/img/clients/aiims.jpeg" alt="AIIMS"></div>
+      <div class="item"><img src="assets/img/clients/angru.jpeg" alt="ANGRU"></div>
+      <div class="item"><img src="assets/img/clients/ccx.png" alt="CCX"></div>
+      <div class="item"><img src="assets/img/clients/CICR.jpg" alt="CICR"></div>
+      <div class="item"><img src="assets/img/clients/crida.jpeg" alt="CRIDA"></div>
+      <div class="item"><img src="assets/img/clients/iimr.jpeg" alt="IIMR"></div>
+      <div class="item"><img src="assets/img/clients/iipr.jpg" alt="IIPR"></div>
+      <div class="item"><img src="assets/img/clients/iiswc.jpeg" alt="IISWC"></div>
+      <div class="item"><img src="assets/img/clients/mssrf.jpeg" alt="MSSRF"></div>
+      <div class="item"><img src="assets/img/clients/niasm.jpeg" alt="NIASM"></div>
+      <div class="item"><img src="assets/img/clients/pik.png" alt="PIK"></div>
+      <div class="item"><img src="assets/img/clients/uro.png" alt="URO"></div>
+      <div class="item"><img src="assets/img/clients/ysrau.jpeg" alt="YSRAU"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row gy-5">
+      <!-- Brand -->
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand">
+          <img src="assets/img/logo.png" alt="IGGAARL" class="footer-logo" style="height:60px; filter: brightness(0) invert(1);">
+          <p>Indo-German Global Academy for Agroecology Research and Learning (IGGAARL), Block 3A, 1st floor, Administrative Building, APCARL Campus, Pulivendula, YSR Kadapa, Andhra Pradesh – 516390, INDIA</p>
+          <p><i class="bi bi-envelope me-2"></i>iggaarl@ryss.ap.gov.in</p>
+        </div>
+        <div class="footer-social">
+          <a href="https://x.com/iggaarl" target="_blank"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://www.instagram.com/iggaarl" target="_blank"><i class="bi bi-instagram"></i></a>
+          <a href="https://linkedin.com/company/iggaarl" target="_blank"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Donors & Research Partners -->
+      <div class="col-lg-3 col-md-6">
+        <div class="footer-col">
+          <h5>Donors</h5>
+          <ul>
+            <li><a href="https://www.kfw-entwicklungsbank.de" target="_blank">KfW Development Bank</a></li>
+          </ul>
+          <h5 class="mt-4">Research Partners</h5>
+          <ul>
+            <li><a href="https://icar.org.in/" target="_blank">ICAR</a></li>
+            <li><a href="https://www.wur.nl" target="_blank">Wageningen University &amp; Research</a></li>
+            <li><a href="https://www.reading.ac.uk/" target="_blank">University of Reading</a></li>
+            <li><a href="https://www.pik-potsdam.de" target="_blank">Potsdam Institute for Climate Impact Research</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Important Links -->
+      <div class="col-lg-3 col-md-6">
+        <div class="footer-col">
+          <h5>Important Links</h5>
+          <ul>
+            <li><a href="https://apcnf.in/" target="_blank">APCNF</a></li>
+            <li><a href="https://www.apagrisnet.gov.in/" target="_blank">Department of Agriculture, AP</a></li>
+            <li><a href="https://naturalfarming.dac.gov.in/" target="_blank">NMNF</a></li>
+          </ul>
+          <h5 class="mt-4">Quick Links</h5>
+          <ul>
+            <li><a href="pages/rti.html">RTI</a></li>
+            <li><a href="pages/webinar.html">Webinar</a></li>
+            <li><a href="pages/careers.html">Careers</a></li>
+            <li><a href="pages/reports.html">Annual Reports</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Follow -->
+      <div class="col-lg-2 col-md-6">
+        <div class="footer-col">
+          <h5>Navigate</h5>
+          <ul>
+            <li><a href="pages/about.html">About</a></li>
+            <li><a href="pages/our-leaders.html">Our Mentors</a></li>
+            <li><a href="pages/library.html">Library</a></li>
+            <li><a href="pages/gallery.html">Gallery</a></li>
+            <li><a href="pages/podcast.html">Podcast</a></li>
+            <li><a href="pages/success-stories.html">Success Stories</a></li>
+            <li><a href="pages/news-events.html">News &amp; Events</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <span>&copy; 2025 IGGAARL. All Rights Reserved.</span>
+    <span>
+      <a href="pages/disclaimers.html">Disclaimers</a> &nbsp;|&nbsp;
+      <a href="pages/terms-conditions.html">Terms &amp; Conditions</a>
+    </span>
+  </div>
+</footer>
+
+<!-- Vendors -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+<script>
+  $(function(){
+    $(".owl-carousel").owlCarousel({
+      loop: true, autoplay: true, autoplayTimeout: 3000,
+      nav: false, dots: false, margin: 20,
+      responsive: { 0:{items:2}, 600:{items:4}, 1024:{items:6} }
+    });
+  });
+</script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

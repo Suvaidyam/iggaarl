@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publications – IGGAARL</title>
+  <link rel="icon" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .filter-sidebar { background: #fff; border-radius: 14px; padding: 1.5rem; box-shadow: 0 2px 18px rgba(0,0,0,.07); position: sticky; top: 100px; }
+    .filter-sidebar h6 { font-weight: 700; color: var(--primary-dark); border-bottom: 2px solid var(--bg-light); padding-bottom: 8px; margin-bottom: 1rem; }
+    .pub-card { background: #fff; border-radius: 14px; padding: 1.4rem; box-shadow: 0 2px 16px rgba(0,0,0,.07); display: flex; gap: 1.2rem; align-items: flex-start; transition: transform .3s, box-shadow .3s; margin-bottom: 1.2rem; }
+    .pub-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,.12); }
+    .pub-thumb { width: 85px; min-width: 85px; height: 110px; object-fit: cover; border-radius: 8px; border: 2px solid var(--bg-light); }
+    .pub-body { flex: 1; }
+    .badge-journal { background: #e8f5e9; color: #2e7d32; padding: 3px 10px; border-radius: 20px; font-size: .72rem; font-weight: 700; margin-right: 6px; display: inline-block; margin-bottom: 6px; }
+    .badge-article { background: #e3f2fd; color: #1565c0; padding: 3px 10px; border-radius: 20px; font-size: .72rem; font-weight: 700; margin-right: 6px; display: inline-block; margin-bottom: 6px; }
+    .badge-case { background: #fff3e0; color: #e65100; padding: 3px 10px; border-radius: 20px; font-size: .72rem; font-weight: 700; margin-right: 6px; display: inline-block; margin-bottom: 6px; }
+    .badge-newsletter { background: #f3e5f5; color: #6a1b9a; padding: 3px 10px; border-radius: 20px; font-size: .72rem; font-weight: 700; margin-right: 6px; display: inline-block; margin-bottom: 6px; }
+    .pub-body h6 { font-weight: 700; font-size: .97rem; margin-bottom: 5px; color: var(--primary-dark); line-height: 1.4; }
+    .pub-body .pub-meta { font-size: .8rem; color: #888; margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .pub-body p { font-size: .83rem; color: #555; margin-bottom: .8rem; line-height: 1.6; }
+    .pub-tags span { display: inline-block; background: var(--bg-light); color: var(--primary); padding: 2px 9px; border-radius: 20px; font-size: .73rem; margin-right: 4px; margin-bottom: 4px; border: 1px solid #c5dfc7; }
+    .pub-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: .7rem; }
+    .search-bar-wrap { background: #fff; border-radius: 50px; padding: 6px 6px 6px 20px; display: flex; align-items: center; box-shadow: 0 2px 18px rgba(0,0,0,.1); margin-bottom: 2rem; }
+    .search-bar-wrap input { border: none; outline: none; flex: 1; font-size: 1rem; background: transparent; }
+    .search-bar-wrap button { border-radius: 50px; padding: 8px 24px; }
+    .view-toggle { display: flex; gap: 6px; }
+    .view-toggle .btn { padding: 6px 12px; }
+  </style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader"><div class="preloader-inner"><div class="preloader-spinner"></div><div class="preloader-text">IGGAARL</div></div></div>
+<div class="scroll-top" id="scrollTop"><i class="bi bi-arrow-up-short"></i></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <i class="bi bi-x-lg menu-close" id="menuClose"></i>
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="our-leaders.html">Our Mentors</a></li>
+    <li><a href="library.html">Library</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="login.html">Sign In</a></li>
+  </ul>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span><i class="bi bi-geo-alt-fill me-1"></i>Pulivendula, YSR Kadapa, Andhra Pradesh</span>
+        <div class="top-bar-links">
+          <a href="Calendar.html"><i class="bi bi-calendar-check me-1"></i>Calendar</a>
+          <a href="podcast.html"><i class="bi bi-broadcast-pin me-1"></i>Podcast</a>
+          <a href="webinar.html"><i class="bi bi-laptop me-1"></i>Webinar</a>
+          <a href="login.html" class="btn btn-success btn-sm"><i class="bi bi-person-circle me-1"></i>Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="header-main">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="../index.html"><img src="../assets/img/logo.png" alt="IGGAARL" class="logo-img"></a>
+        <nav class="main-nav d-none d-xl-flex">
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Home</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">About</a></li>
+              <li><a class="dropdown-item" href="our-leaders.html">Our Mentors</a></li>
+              <li><a class="dropdown-item" href="../index.html#partners">Our Partners</a></li>
+            </ul>
+          </div>
+          <a class="nav-link" href="../index.html#academics">Academics</a>
+          <a class="nav-link" href="../index.html#research">Research</a>
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">Resources</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="library.html">Library</a></li>
+              <li><a class="dropdown-item active" href="research-library.html">Publications</a></li>
+              <li><a class="dropdown-item" href="global-library.html">Global Resources</a></li>
+              <li><a class="dropdown-item" href="success-stories.html">Success Stories</a></li>
+              <li><a class="dropdown-item" href="reports.html">Annual Reports</a></li>
+            </ul>
+          </div>
+          <a class="nav-link" href="news-events.html">News &amp; Events</a>
+          <a class="nav-link" href="gallery.html">Gallery</a>
+        </nav>
+        <button class="navbar-toggler d-xl-none" id="mobileMenuBtn"><i class="bi bi-list fs-1" style="color:var(--primary)"></i></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Page Banner -->
+<section class="page-banner" style="background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%); padding: 80px 0; text-align:center; color:#fff;">
+  <div class="container">
+    <nav aria-label="breadcrumb" style="justify-content:center; display:flex; margin-bottom:.8rem;">
+      <ol class="breadcrumb" style="background:transparent; margin:0; padding:0;">
+        <li class="breadcrumb-item"><a href="../index.html" style="color:rgba(255,255,255,.75);">Home</a></li>
+        <li class="breadcrumb-item"><a href="#" style="color:rgba(255,255,255,.75);">Resources</a></li>
+        <li class="breadcrumb-item active" style="color:#fff;">Publications</li>
+      </ol>
+    </nav>
+    <h1 class="display-5 fw-bold mb-2"><i class="bi bi-journals me-3"></i>Publications</h1>
+    <p class="lead" style="color:rgba(255,255,255,.85); max-width:640px; margin:0 auto;">Peer-reviewed research, articles, case studies, and newsletters from IGGAARL's research ecosystem</p>
+  </div>
+</section>
+
+<!-- Publications Section -->
+<section class="section-pad" style="background: var(--bg-light);">
+  <div class="container">
+
+    <!-- Search Bar -->
+    <div class="search-bar-wrap" data-aos="fade-up">
+      <i class="bi bi-search me-2 text-muted"></i>
+      <input type="text" placeholder="Search publications by title, author, keyword, or DOI...">
+      <button class="btn btn-success">Search</button>
+    </div>
+
+    <div class="row g-4">
+      <!-- Sidebar -->
+      <div class="col-lg-3" data-aos="fade-right">
+        <div class="filter-sidebar">
+          <h6><i class="bi bi-funnel me-2"></i>Filter Publications</h6>
+
+          <div class="mb-3">
+            <label class="form-label fw-600 small">Category</label>
+            <select class="form-select form-select-sm">
+              <option value="">All Categories</option>
+              <option>Articles</option>
+              <option>Journals</option>
+              <option>Case Studies</option>
+              <option>Newsletter</option>
+              <option>Policy Briefs</option>
+              <option>Working Papers</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-600 small">Year of Publication</label>
+            <select class="form-select form-select-sm">
+              <option value="">Any Year</option>
+              <option>2025</option>
+              <option>2024</option>
+              <option>2023</option>
+              <option>2022</option>
+              <option>2021</option>
+              <option>2020 &amp; Earlier</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-600 small">Search by Author</label>
+            <input type="text" class="form-control form-control-sm" placeholder="Author name...">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-600 small">Tags / Keywords</label>
+            <input type="text" class="form-control form-control-sm" placeholder="e.g. soil, ZBNF, Jeevamrut...">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-600 small">Access Type</label>
+            <div class="d-flex flex-column gap-2">
+              <div class="form-check"><input class="form-check-input" type="checkbox" checked id="oa1"><label class="form-check-label small" for="oa1">Open Access</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="oa2"><label class="form-check-label small" for="oa2">Subscription</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" checked id="oa3"><label class="form-check-label small" for="oa3">Downloadable PDF</label></div>
+            </div>
+          </div>
+
+          <button class="btn btn-success btn-sm w-100 mt-2"><i class="bi bi-check-circle me-1"></i>Apply Filters</button>
+          <button class="btn btn-outline-secondary btn-sm w-100 mt-2"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset</button>
+
+          <hr>
+          <h6 class="mt-2"><i class="bi bi-tag me-2"></i>Popular Tags</h6>
+          <div>
+            <span class="badge bg-light text-success border border-success me-1 mb-1" style="cursor:pointer;">ZBNF</span>
+            <span class="badge bg-light text-success border border-success me-1 mb-1" style="cursor:pointer;">Soil Health</span>
+            <span class="badge bg-light text-success border border-success me-1 mb-1" style="cursor:pointer;">Jeevamrut</span>
+            <span class="badge bg-light text-success border border-success me-1 mb-1" style="cursor:pointer;">Agroecology</span>
+            <span class="badge bg-light text-success border border-success me-1 mb-1" style="cursor:pointer;">Organic</span>
+            <span class="badge bg-light text-success border border-success me-1 mb-1" style="cursor:pointer;">Bio-inputs</span>
+            <span class="badge bg-light text-success border border-success me-1 mb-1" style="cursor:pointer;">Carbon</span>
+            <span class="badge bg-light text-success border border-success me-1 mb-1" style="cursor:pointer;">Biodiversity</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Publications List -->
+      <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+          <p class="mb-0 text-muted small">Showing <strong>8</strong> of <strong>284</strong> publications</p>
+          <div class="d-flex gap-2 align-items-center">
+            <select class="form-select form-select-sm" style="width:auto;">
+              <option>Sort: Newest First</option>
+              <option>Sort: Most Cited</option>
+              <option>Sort: A–Z</option>
+            </select>
+            <div class="view-toggle">
+              <button class="btn btn-success btn-sm" title="List view"><i class="bi bi-list-ul"></i></button>
+              <button class="btn btn-outline-secondary btn-sm" title="Grid view"><i class="bi bi-grid-3x3-gap"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Publication 1 -->
+        <div class="pub-card" data-aos="fade-up" data-aos-delay="50">
+          <img src="../assets/img/jonoural.png" alt="Journal" class="pub-thumb">
+          <div class="pub-body">
+            <span class="badge-journal"><i class="bi bi-journal-text me-1"></i>Journal</span>
+            <h6>Impact of Zero-Budget Natural Farming on Soil Organic Carbon in Semi-Arid Regions of Andhra Pradesh</h6>
+            <div class="pub-meta">
+              <span><i class="bi bi-person me-1"></i>Dr. R. Suresh Kumar, Dr. L. Padmaja</span>
+              <span><i class="bi bi-calendar me-1"></i>2024</span>
+              <span><i class="bi bi-journal me-1"></i>Journal of Sustainable Agriculture, Vol. 12</span>
+              <span><i class="bi bi-quote me-1"></i>Cited: 34</span>
+            </div>
+            <p>This study evaluates changes in soil organic carbon (SOC) levels across 120 ZBNF-practicing farms in YSR Kadapa district, comparing with chemically farmed control plots over a three-year period.</p>
+            <div class="pub-tags">
+              <span>ZBNF</span><span>Soil Carbon</span><span>Andhra Pradesh</span><span>Semi-Arid</span>
+            </div>
+            <div class="pub-actions">
+              <a href="../assets/img/journal.pdf" class="btn btn-success btn-sm" target="_blank"><i class="bi bi-download me-1"></i>Download PDF</a>
+              <a href="#" class="btn btn-outline-success btn-sm"><i class="bi bi-eye me-1"></i>Abstract</a>
+              <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-share me-1"></i>Cite</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Publication 2 -->
+        <div class="pub-card" data-aos="fade-up" data-aos-delay="80">
+          <img src="../assets/img/publications.jpeg" alt="Article" class="pub-thumb">
+          <div class="pub-body">
+            <span class="badge-article"><i class="bi bi-file-text me-1"></i>Article</span>
+            <h6>Microbial Diversity and Ecosystem Functions Under Natural Farming: A Comparative Analysis</h6>
+            <div class="pub-meta">
+              <span><i class="bi bi-person me-1"></i>Dr. Priya Nair, Prof. Thomas Müller</span>
+              <span><i class="bi bi-calendar me-1"></i>2024</span>
+              <span><i class="bi bi-journal me-1"></i>Agroecology &amp; Sustainable Food Systems</span>
+              <span><i class="bi bi-quote me-1"></i>Cited: 21</span>
+            </div>
+            <p>An Indo-German collaborative study comparing microbial diversity indices in natural farming fields versus conventional farms across three agro-climatic zones, revealing significant biodiversity enhancement.</p>
+            <div class="pub-tags">
+              <span>Microbiome</span><span>Biodiversity</span><span>Indo-German</span><span>Agroecology</span>
+            </div>
+            <div class="pub-actions">
+              <a href="#" class="btn btn-success btn-sm"><i class="bi bi-download me-1"></i>Download PDF</a>
+              <a href="#" class="btn btn-outline-success btn-sm"><i class="bi bi-eye me-1"></i>Abstract</a>
+              <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-share me-1"></i>Cite</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Publication 3 -->
+        <div class="pub-card" data-aos="fade-up" data-aos-delay="100">
+          <img src="../assets/img/jonoural.png" alt="Case Study" class="pub-thumb">
+          <div class="pub-body">
+            <span class="badge-case"><i class="bi bi-clipboard-data me-1"></i>Case Study</span>
+            <h6>From Input-Dependence to Agroecological Resilience: A Case Study of 500 Farmer Households in Kadapa</h6>
+            <div class="pub-meta">
+              <span><i class="bi bi-person me-1"></i>IGGAARL Research Team</span>
+              <span><i class="bi bi-calendar me-1"></i>2023</span>
+              <span><i class="bi bi-journal me-1"></i>IGGAARL Working Papers, No. 7</span>
+              <span><i class="bi bi-quote me-1"></i>Cited: 18</span>
+            </div>
+            <p>Documents the transition journey of 500 farm households in YSR Kadapa from chemical-intensive to zero-budget natural farming, measuring economic, ecological, and social outcomes over five years.</p>
+            <div class="pub-tags">
+              <span>Farmer Transition</span><span>Kadapa</span><span>Livelihoods</span><span>ZBNF</span>
+            </div>
+            <div class="pub-actions">
+              <a href="../assets/img/casestudy.pdf" class="btn btn-success btn-sm" target="_blank"><i class="bi bi-download me-1"></i>Download PDF</a>
+              <a href="#" class="btn btn-outline-success btn-sm"><i class="bi bi-eye me-1"></i>Abstract</a>
+              <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-share me-1"></i>Cite</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Publication 4 -->
+        <div class="pub-card" data-aos="fade-up" data-aos-delay="80">
+          <img src="../assets/img/publications.jpeg" alt="Newsletter" class="pub-thumb">
+          <div class="pub-body">
+            <span class="badge-newsletter"><i class="bi bi-newspaper me-1"></i>Newsletter</span>
+            <h6>IGGAARL Quarterly Bulletin – Agroecology Horizons Vol. 4, 2025</h6>
+            <div class="pub-meta">
+              <span><i class="bi bi-person me-1"></i>Editorial Team, IGGAARL</span>
+              <span><i class="bi bi-calendar me-1"></i>March 2025</span>
+              <span><i class="bi bi-journal me-1"></i>Quarterly Bulletin</span>
+            </div>
+            <p>Latest research highlights, event summaries, farmer success stories, and updates on Indo-German collaborations in the field of agroecology and natural farming.</p>
+            <div class="pub-tags">
+              <span>Newsletter</span><span>Research Updates</span><span>Events</span><span>IGGAARL</span>
+            </div>
+            <div class="pub-actions">
+              <a href="../assets/img/newsletter.jpeg" class="btn btn-success btn-sm" target="_blank"><i class="bi bi-download me-1"></i>Download PDF</a>
+              <a href="#" class="btn btn-outline-success btn-sm"><i class="bi bi-eye me-1"></i>Read Online</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Publication 5 -->
+        <div class="pub-card" data-aos="fade-up" data-aos-delay="80">
+          <img src="../assets/img/jonoural.png" alt="Journal" class="pub-thumb">
+          <div class="pub-body">
+            <span class="badge-journal"><i class="bi bi-journal-text me-1"></i>Journal</span>
+            <h6>Jeevamrut as a Biostimulant: Mechanisms of Action on Crop Yield and Soil Enzyme Activity</h6>
+            <div class="pub-meta">
+              <span><i class="bi bi-person me-1"></i>Dr. S. Venkataraman, Dr. A. Chakraborty</span>
+              <span><i class="bi bi-calendar me-1"></i>2024</span>
+              <span><i class="bi bi-journal me-1"></i>Bioresource Technology, Vol. 38</span>
+              <span><i class="bi bi-quote me-1"></i>Cited: 47</span>
+            </div>
+            <p>A scientific investigation into the biochemical and biological mechanisms through which Jeevamrut application enhances soil enzyme activity, microbial populations, and consequently crop yields.</p>
+            <div class="pub-tags">
+              <span>Jeevamrut</span><span>Biostimulant</span><span>Soil Enzymes</span><span>Crop Yield</span>
+            </div>
+            <div class="pub-actions">
+              <a href="#" class="btn btn-success btn-sm"><i class="bi bi-download me-1"></i>Download PDF</a>
+              <a href="#" class="btn btn-outline-success btn-sm"><i class="bi bi-eye me-1"></i>Abstract</a>
+              <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-share me-1"></i>Cite</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Publication 6 -->
+        <div class="pub-card" data-aos="fade-up" data-aos-delay="80">
+          <img src="../assets/img/publications.jpeg" alt="Article" class="pub-thumb">
+          <div class="pub-body">
+            <span class="badge-article"><i class="bi bi-file-text me-1"></i>Article</span>
+            <h6>Water Footprint Reduction in Paddy Cultivation Through Natural Farming Practices in Coastal Andhra</h6>
+            <div class="pub-meta">
+              <span><i class="bi bi-person me-1"></i>Dr. M. Lakshmi, Prof. F. Schneider</span>
+              <span><i class="bi bi-calendar me-1"></i>2023</span>
+              <span><i class="bi bi-journal me-1"></i>Water &amp; Food Systems, Vol. 9</span>
+              <span><i class="bi bi-quote me-1"></i>Cited: 29</span>
+            </div>
+            <p>Quantifies the reduction in water consumption achieved through natural farming methods including SRI, Waaphasa moisture management, and mulching in paddy fields of coastal Andhra Pradesh.</p>
+            <div class="pub-tags">
+              <span>Water Footprint</span><span>Paddy</span><span>SRI</span><span>Waaphasa</span>
+            </div>
+            <div class="pub-actions">
+              <a href="#" class="btn btn-success btn-sm"><i class="bi bi-download me-1"></i>Download PDF</a>
+              <a href="#" class="btn btn-outline-success btn-sm"><i class="bi bi-eye me-1"></i>Abstract</a>
+              <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-share me-1"></i>Cite</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Publication 7 -->
+        <div class="pub-card" data-aos="fade-up" data-aos-delay="80">
+          <img src="../assets/img/jonoural.png" alt="Case Study" class="pub-thumb">
+          <div class="pub-body">
+            <span class="badge-case"><i class="bi bi-clipboard-data me-1"></i>Case Study</span>
+            <h6>Economic Viability of Natural Farming: A Five-Year Longitudinal Analysis of Input Costs and Net Farm Income</h6>
+            <div class="pub-meta">
+              <span><i class="bi bi-person me-1"></i>Dr. V. Rao, Dr. B. Reddy, Dr. H. Schmidt</span>
+              <span><i class="bi bi-calendar me-1"></i>2025</span>
+              <span><i class="bi bi-journal me-1"></i>Agricultural Economics Review, Vol. 16</span>
+              <span><i class="bi bi-quote me-1"></i>Cited: 12</span>
+            </div>
+            <p>Longitudinal economic study tracking farm-level profitability of 300 ZBNF farms across five years, demonstrating significant reduction in input costs and improvement in net farm income.</p>
+            <div class="pub-tags">
+              <span>Economics</span><span>Farm Income</span><span>Input Cost</span><span>ZBNF</span>
+            </div>
+            <div class="pub-actions">
+              <a href="#" class="btn btn-success btn-sm"><i class="bi bi-download me-1"></i>Download PDF</a>
+              <a href="#" class="btn btn-outline-success btn-sm"><i class="bi bi-eye me-1"></i>Abstract</a>
+              <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-share me-1"></i>Cite</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Publication 8 -->
+        <div class="pub-card" data-aos="fade-up" data-aos-delay="80">
+          <img src="../assets/img/publications.jpeg" alt="Article" class="pub-thumb">
+          <div class="pub-body">
+            <span class="badge-article"><i class="bi bi-file-text me-1"></i>Article</span>
+            <h6>Gender Dimensions of Natural Farming Adoption: Women's Role as Knowledge Holders and Change Agents in Rural AP</h6>
+            <div class="pub-meta">
+              <span><i class="bi bi-person me-1"></i>Dr. Lalitha Kumari, Dr. K. Anitha</span>
+              <span><i class="bi bi-calendar me-1"></i>2025</span>
+              <span><i class="bi bi-journal me-1"></i>Gender, Place &amp; Culture, Vol. 32</span>
+              <span><i class="bi bi-quote me-1"></i>Cited: 9</span>
+            </div>
+            <p>Examines the central role of women farmers in adopting, disseminating, and innovating natural farming practices, and their leadership in village-level knowledge networks and self-help groups.</p>
+            <div class="pub-tags">
+              <span>Gender</span><span>Women Farmers</span><span>Knowledge</span><span>Rural</span>
+            </div>
+            <div class="pub-actions">
+              <a href="#" class="btn btn-success btn-sm"><i class="bi bi-download me-1"></i>Download PDF</a>
+              <a href="#" class="btn btn-outline-success btn-sm"><i class="bi bi-eye me-1"></i>Abstract</a>
+              <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-share me-1"></i>Cite</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="mt-4" data-aos="fade-up">
+          <ul class="pagination justify-content-center">
+            <li class="page-item disabled"><a class="page-link" href="#">&laquo;</a></li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><span class="page-link">...</span></li>
+            <li class="page-item"><a class="page-link" href="#">36</a></li>
+            <li class="page-item"><a class="page-link" href="#">&raquo;</a></li>
+          </ul>
+        </nav>
+
+      </div><!-- /col-lg-9 -->
+    </div><!-- /row -->
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <div class="footer-brand">
+          <img src="../assets/img/logo.png" alt="IGGAARL" style="height:52px; filter:brightness(0) invert(1);">
+          <p>IGGAARL Campus, Pulivendula, YSR Kadapa, Andhra Pradesh – 516390, India</p>
+          <p><i class="bi bi-envelope me-2"></i>iggaarl@ryss.ap.gov.in</p>
+        </div>
+        <div class="footer-social">
+          <a href="https://x.com/iggaarl" target="_blank"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://www.instagram.com/iggaarl" target="_blank"><i class="bi bi-instagram"></i></a>
+          <a href="https://linkedin.com/company/iggaarl" target="_blank"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="library.html">Library</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="news-events.html">News &amp; Events</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-col">
+          <h5>Policies</h5>
+          <ul>
+            <li><a href="rti.html">RTI</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="disclaimers.html">Disclaimers</a></li>
+            <li><a href="terms-conditions.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <span>&copy; 2025 IGGAARL. All Rights Reserved.</span>
+    <span><a href="disclaimers.html">Disclaimers</a> | <a href="terms-conditions.html">Terms</a></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

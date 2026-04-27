@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News &amp; Events – IGGAARL</title>
+  <link rel="icon" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .news-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 18px rgba(0,0,0,.08); transition: transform .3s, box-shadow .3s; height: 100%; display: flex; flex-direction: column; }
+    .news-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,.13); }
+    .news-card img { width: 100%; height: 200px; object-fit: cover; }
+    .news-card .card-body-inner { padding: 1.3rem; flex: 1; display: flex; flex-direction: column; }
+    .news-card .news-cat { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: .72rem; font-weight: 700; margin-bottom: 8px; }
+    .cat-research { background: #e8f5e9; color: #2e7d32; }
+    .cat-event { background: #e3f2fd; color: #1565c0; }
+    .cat-award { background: #fff3e0; color: #e65100; }
+    .cat-collab { background: #f3e5f5; color: #6a1b9a; }
+    .cat-policy { background: #fce4ec; color: #c2185b; }
+    .news-card h5 { font-weight: 700; font-size: .97rem; color: var(--primary-dark); margin-bottom: 6px; line-height: 1.4; }
+    .news-card .news-meta { font-size: .78rem; color: #999; display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+    .news-card p { font-size: .82rem; color: #666; margin-bottom: 1rem; flex: 1; line-height: 1.6; }
+    .event-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 18px rgba(0,0,0,.08); transition: transform .3s, box-shadow .3s; height: 100%; }
+    .event-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,.13); }
+    .event-card .event-img { position: relative; }
+    .event-card .event-img img { width: 100%; height: 180px; object-fit: cover; }
+    .event-card .date-box { position: absolute; top: 12px; left: 12px; background: var(--primary-dark); color: #fff; border-radius: 10px; padding: 6px 12px; text-align: center; min-width: 52px; }
+    .event-card .date-box .day { font-size: 1.4rem; font-weight: 800; line-height: 1; }
+    .event-card .date-box .month { font-size: .68rem; text-transform: uppercase; letter-spacing: 1px; opacity:.8; }
+    .status-upcoming { background: #e8f5e9; color: #1b5e20; padding: 3px 10px; border-radius: 20px; font-size: .72rem; font-weight: 700; display: inline-block; margin-bottom: 6px; }
+    .event-card .card-body-inner { padding: 1.1rem; }
+    .event-card h6 { font-weight: 700; font-size: .92rem; color: var(--primary-dark); margin-bottom: 6px; line-height: 1.4; }
+    .event-card .ev-meta { font-size: .78rem; color: #888; margin-bottom: 8px; display: flex; flex-direction: column; gap: 3px; }
+    .section-divider { border: none; border-top: 2px dashed #c5dfc7; margin: 3rem 0; }
+    .section-heading-strip { background: linear-gradient(90deg, var(--primary) 0%, transparent 100%); padding: 10px 20px; border-radius: 8px; margin-bottom: 1.8rem; }
+    .section-heading-strip h3 { color: #fff; font-weight: 800; font-size: 1.3rem; margin: 0; }
+    .ticker-bar { background: var(--primary-dark); color: #fff; padding: 10px 0; overflow: hidden; white-space: nowrap; }
+    .ticker-inner { display: inline-block; animation: tickerAnim 30s linear infinite; }
+    @keyframes tickerAnim { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .ticker-item { display: inline-block; margin-right: 60px; font-size: .85rem; }
+    .ticker-item i { color: var(--accent); margin-right: 6px; }
+  </style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader"><div class="preloader-inner"><div class="preloader-spinner"></div><div class="preloader-text">IGGAARL</div></div></div>
+<div class="scroll-top" id="scrollTop"><i class="bi bi-arrow-up-short"></i></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <i class="bi bi-x-lg menu-close" id="menuClose"></i>
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="our-leaders.html">Our Mentors</a></li>
+    <li><a href="library.html">Library</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="login.html">Sign In</a></li>
+  </ul>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span><i class="bi bi-geo-alt-fill me-1"></i>Pulivendula, YSR Kadapa, Andhra Pradesh</span>
+        <div class="top-bar-links">
+          <a href="Calendar.html"><i class="bi bi-calendar-check me-1"></i>Calendar</a>
+          <a href="podcast.html"><i class="bi bi-broadcast-pin me-1"></i>Podcast</a>
+          <a href="webinar.html"><i class="bi bi-laptop me-1"></i>Webinar</a>
+          <a href="login.html" class="btn btn-success btn-sm"><i class="bi bi-person-circle me-1"></i>Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="header-main">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="../index.html"><img src="../assets/img/logo.png" alt="IGGAARL" class="logo-img"></a>
+        <nav class="main-nav d-none d-xl-flex">
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Home</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">About</a></li>
+              <li><a class="dropdown-item" href="our-leaders.html">Our Mentors</a></li>
+              <li><a class="dropdown-item" href="../index.html#partners">Our Partners</a></li>
+            </ul>
+          </div>
+          <a class="nav-link" href="../index.html#academics">Academics</a>
+          <a class="nav-link" href="../index.html#research">Research</a>
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Resources</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="library.html">Library</a></li>
+              <li><a class="dropdown-item" href="research-library.html">Publications</a></li>
+              <li><a class="dropdown-item" href="global-library.html">Global Resources</a></li>
+              <li><a class="dropdown-item" href="success-stories.html">Success Stories</a></li>
+              <li><a class="dropdown-item" href="reports.html">Annual Reports</a></li>
+            </ul>
+          </div>
+          <a class="nav-link active" href="news-events.html">News &amp; Events</a>
+          <a class="nav-link" href="gallery.html">Gallery</a>
+        </nav>
+        <button class="navbar-toggler d-xl-none" id="mobileMenuBtn"><i class="bi bi-list fs-1" style="color:var(--primary)"></i></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Page Banner -->
+<section class="page-banner" style="background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%); padding: 80px 0; text-align:center; color:#fff;">
+  <div class="container">
+    <nav aria-label="breadcrumb" style="justify-content:center; display:flex; margin-bottom:.8rem;">
+      <ol class="breadcrumb" style="background:transparent; margin:0; padding:0;">
+        <li class="breadcrumb-item"><a href="../index.html" style="color:rgba(255,255,255,.75);">Home</a></li>
+        <li class="breadcrumb-item active" style="color:#fff;">News &amp; Events</li>
+      </ol>
+    </nav>
+    <h1 class="display-5 fw-bold mb-2"><i class="bi bi-newspaper me-3"></i>News &amp; Events</h1>
+    <p class="lead" style="color:rgba(255,255,255,.85); max-width:640px; margin:0 auto;">Stay updated with the latest developments, research milestones, and events at IGGAARL</p>
+  </div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker-bar">
+  <div class="ticker-inner">
+    <span class="ticker-item"><i class="bi bi-bell-fill"></i>National Symposium on Agroecology – May 15, 2025 | Register Now</span>
+    <span class="ticker-item"><i class="bi bi-trophy-fill"></i>IGGAARL wins ICAR Research Excellence Award 2025</span>
+    <span class="ticker-item"><i class="bi bi-people-fill"></i>Indo-German Exchange Program – Applications Open for Batch 3</span>
+    <span class="ticker-item"><i class="bi bi-book-fill"></i>New publication: Jeevamrut as Biostimulant – Download Now</span>
+    <span class="ticker-item"><i class="bi bi-bell-fill"></i>National Symposium on Agroecology – May 15, 2025 | Register Now</span>
+    <span class="ticker-item"><i class="bi bi-trophy-fill"></i>IGGAARL wins ICAR Research Excellence Award 2025</span>
+    <span class="ticker-item"><i class="bi bi-people-fill"></i>Indo-German Exchange Program – Applications Open for Batch 3</span>
+    <span class="ticker-item"><i class="bi bi-book-fill"></i>New publication: Jeevamrut as Biostimulant – Download Now</span>
+  </div>
+</div>
+
+<!-- News Section -->
+<section class="section-pad" style="background: var(--bg-light);">
+  <div class="container">
+
+    <!-- NEWS -->
+    <div class="section-heading-strip" data-aos="fade-right">
+      <h3><i class="bi bi-newspaper me-2"></i>Latest News</h3>
+    </div>
+    <div class="row g-4 mb-5">
+
+      <!-- News 1 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="news-card">
+          <img src="../assets/img/news-1.jpg" alt="IGGAARL Award">
+          <div class="card-body-inner">
+            <span class="news-cat cat-award"><i class="bi bi-trophy me-1"></i>Award</span>
+            <div class="news-meta">
+              <span><i class="bi bi-calendar me-1"></i>April 10, 2025</span>
+              <span><i class="bi bi-clock me-1"></i>3 min read</span>
+            </div>
+            <h5>IGGAARL Receives ICAR Research Excellence Award for Outstanding Contribution to Natural Farming Science</h5>
+            <p>The Indian Council of Agricultural Research recognized IGGAARL's pioneering research on soil microbiome restoration through zero-budget natural farming at the national annual conference in New Delhi.</p>
+            <a href="#" class="btn btn-success btn-sm mt-auto">Read More <i class="bi bi-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- News 2 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="news-card">
+          <img src="../assets/img/news-2.jpg" alt="Indo-German MOU">
+          <div class="card-body-inner">
+            <span class="news-cat cat-collab"><i class="bi bi-diagram-3 me-1"></i>Collaboration</span>
+            <div class="news-meta">
+              <span><i class="bi bi-calendar me-1"></i>March 28, 2025</span>
+              <span><i class="bi bi-clock me-1"></i>4 min read</span>
+            </div>
+            <h5>IGGAARL Signs MoU with Humboldt University Berlin for Joint Agroecology Research Program 2025–2028</h5>
+            <p>A landmark Memorandum of Understanding signed during the Indo-German Agricultural Research Dialogue in Berlin will facilitate joint research, faculty exchange, and co-publication programs.</p>
+            <a href="#" class="btn btn-success btn-sm mt-auto">Read More <i class="bi bi-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- News 3 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+        <div class="news-card">
+          <img src="../assets/img/news-3.jpg" alt="Research Publication">
+          <div class="card-body-inner">
+            <span class="news-cat cat-research"><i class="bi bi-journals me-1"></i>Research</span>
+            <div class="news-meta">
+              <span><i class="bi bi-calendar me-1"></i>March 5, 2025</span>
+              <span><i class="bi bi-clock me-1"></i>5 min read</span>
+            </div>
+            <h5>Groundbreaking Study: Natural Farming Increases Soil Organic Carbon by 34% in Five-Year AP Trial</h5>
+            <p>A peer-reviewed study published in the Journal of Sustainable Agriculture demonstrates significant soil carbon sequestration gains across 120 natural farming sites in Andhra Pradesh.</p>
+            <a href="#" class="btn btn-success btn-sm mt-auto">Read More <i class="bi bi-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- News 4 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="news-card">
+          <img src="../assets/img/news-4.jpg" alt="New Course Launch">
+          <div class="card-body-inner">
+            <span class="news-cat cat-event"><i class="bi bi-mortarboard me-1"></i>Academics</span>
+            <div class="news-meta">
+              <span><i class="bi bi-calendar me-1"></i>February 20, 2025</span>
+              <span><i class="bi bi-clock me-1"></i>3 min read</span>
+            </div>
+            <h5>IGGAARL Launches New Post-Graduate Diploma in Agroecology &amp; Sustainable Food Systems – Batch 2</h5>
+            <p>Applications are now open for the second batch of IGGAARL's flagship Post-Graduate Diploma Program, with expanded curriculum and a new international exchange component with German universities.</p>
+            <a href="#" class="btn btn-success btn-sm mt-auto">Read More <i class="bi bi-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- News 5 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="news-card">
+          <img src="../assets/img/news-5.jpg" alt="Farmer Success">
+          <div class="card-body-inner">
+            <span class="news-cat cat-award"><i class="bi bi-person-check me-1"></i>Success Story</span>
+            <div class="news-meta">
+              <span><i class="bi bi-calendar me-1"></i>February 8, 2025</span>
+              <span><i class="bi bi-clock me-1"></i>4 min read</span>
+            </div>
+            <h5>500 IGGAARL-Trained Farmers in Kadapa Achieve 40% Income Growth Through Natural Farming Transition</h5>
+            <p>A longitudinal assessment by IGGAARL's economics research team reveals that farmers trained in ZBNF practices saw an average 40% increase in net farm income over three years due to reduced input costs.</p>
+            <a href="#" class="btn btn-success btn-sm mt-auto">Read More <i class="bi bi-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- News 6 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+        <div class="news-card">
+          <img src="../assets/img/news-1.jpg" alt="Policy Brief">
+          <div class="card-body-inner">
+            <span class="news-cat cat-policy"><i class="bi bi-file-earmark-text me-1"></i>Policy</span>
+            <div class="news-meta">
+              <span><i class="bi bi-calendar me-1"></i>January 25, 2025</span>
+              <span><i class="bi bi-clock me-1"></i>3 min read</span>
+            </div>
+            <h5>IGGAARL Policy Brief on Scaling Natural Farming Submitted to AP Government &amp; Ministry of Agriculture</h5>
+            <p>IGGAARL's team of researchers submitted a comprehensive policy brief recommending a state-wide natural farming support framework, covering extension, certification, market linkage, and credit access.</p>
+            <a href="#" class="btn btn-success btn-sm mt-auto">Read More <i class="bi bi-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /news row -->
+
+    <hr class="section-divider">
+
+    <!-- RECENT EVENTS -->
+    <div class="section-heading-strip" data-aos="fade-right">
+      <h3><i class="bi bi-calendar-event me-2"></i>Recent Events</h3>
+    </div>
+    <div class="row g-4 mb-5">
+
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="event-card">
+          <div class="event-img">
+            <img src="../assets/img/services-2.jpg" alt="Seminar">
+            <div class="date-box"><span class="day">18</span><span class="month">Mar 2025</span></div>
+          </div>
+          <div class="card-body-inner">
+            <span class="status-upcoming" style="background:#fafafa;color:#888;border:1px solid #ddd;">Past</span>
+            <h6>International Seminar: Soil Microbiome &amp; the Future of Natural Farming</h6>
+            <div class="ev-meta">
+              <span><i class="bi bi-geo-alt-fill me-1" style="color:var(--primary);"></i>IGGAARL Seminar Hall &amp; Online</span>
+              <span><i class="bi bi-people me-1" style="color:var(--primary);"></i>280 participants</span>
+            </div>
+            <div class="d-flex gap-2 flex-wrap mt-2">
+              <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-camera-video me-1"></i>Watch Recording</a>
+              <a href="gallery.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-images me-1"></i>Gallery</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="event-card">
+          <div class="event-img">
+            <img src="../assets/img/services-3.jpg" alt="Workshop">
+            <div class="date-box"><span class="day">28</span><span class="month">Feb 2025</span></div>
+          </div>
+          <div class="card-body-inner">
+            <span class="status-upcoming" style="background:#fafafa;color:#888;border:1px solid #ddd;">Past</span>
+            <h6>Workshop: Organic Value Chains &amp; Market Linkage for ZBNF Farmers</h6>
+            <div class="ev-meta">
+              <span><i class="bi bi-geo-alt-fill me-1" style="color:var(--primary);"></i>IGGAARL Training Hall, Pulivendula</span>
+              <span><i class="bi bi-people me-1" style="color:var(--primary);"></i>150 farmers</span>
+            </div>
+            <div class="d-flex gap-2 flex-wrap mt-2">
+              <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-file-earmark-text me-1"></i>View Report</a>
+              <a href="gallery.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-images me-1"></i>Gallery</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+        <div class="event-card">
+          <div class="event-img">
+            <img src="../assets/img/services-4.jpg" alt="Convocation">
+            <div class="date-box"><span class="day">14</span><span class="month">Jan 2025</span></div>
+          </div>
+          <div class="card-body-inner">
+            <span class="status-upcoming" style="background:#fafafa;color:#888;border:1px solid #ddd;">Past</span>
+            <h6>IGGAARL 2nd Annual Convocation &amp; Research Showcase 2025</h6>
+            <div class="ev-meta">
+              <span><i class="bi bi-geo-alt-fill me-1" style="color:var(--primary);"></i>IGGAARL Campus, Pulivendula</span>
+              <span><i class="bi bi-people me-1" style="color:var(--primary);"></i>600+ attendees</span>
+            </div>
+            <div class="d-flex gap-2 flex-wrap mt-2">
+              <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-file-earmark-text me-1"></i>Report</a>
+              <a href="gallery.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-images me-1"></i>Gallery</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /recent events -->
+
+    <hr class="section-divider">
+
+    <!-- UPCOMING EVENTS -->
+    <div class="section-heading-strip" data-aos="fade-right">
+      <h3><i class="bi bi-calendar-plus me-2"></i>Upcoming Events</h3>
+    </div>
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="event-card">
+          <div class="event-img">
+            <img src="../assets/img/events-item-1.jpg" alt="National Symposium">
+            <div class="date-box"><span class="day">15</span><span class="month">May 2025</span></div>
+          </div>
+          <div class="card-body-inner">
+            <span class="status-upcoming">Upcoming</span>
+            <h6>National Symposium on Agroecology &amp; Food Systems Transformation</h6>
+            <div class="ev-meta">
+              <span><i class="bi bi-geo-alt-fill me-1" style="color:var(--primary);"></i>IGGAARL Campus, Pulivendula</span>
+              <span><i class="bi bi-clock me-1" style="color:var(--accent);"></i>9:00 AM – 5:00 PM IST</span>
+              <span><i class="bi bi-people me-1" style="color:var(--primary);"></i>Expected 400+ participants</span>
+            </div>
+            <a href="events.html" class="btn btn-success btn-sm mt-2"><i class="bi bi-pencil-square me-1"></i>Register Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="event-card">
+          <div class="event-img">
+            <img src="../assets/img/services-1.jpg" alt="Training">
+            <div class="date-box"><span class="day">22</span><span class="month">May 2025</span></div>
+          </div>
+          <div class="card-body-inner">
+            <span class="status-upcoming">Upcoming</span>
+            <h6>Five-Day Intensive Training on Bio-Input Preparation &amp; Soil Restoration</h6>
+            <div class="ev-meta">
+              <span><i class="bi bi-geo-alt-fill me-1" style="color:var(--primary);"></i>IGGAARL Demo Farm, Pulivendula</span>
+              <span><i class="bi bi-clock me-1" style="color:var(--accent);"></i>8:30 AM – 4:30 PM (5 Days)</span>
+              <span><i class="bi bi-people me-1" style="color:var(--primary);"></i>Limited to 60 participants</span>
+            </div>
+            <a href="events.html" class="btn btn-success btn-sm mt-2"><i class="bi bi-pencil-square me-1"></i>Register Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+        <div class="event-card">
+          <div class="event-img">
+            <img src="../assets/img/events-item-2.jpg" alt="Field Visit">
+            <div class="date-box"><span class="day">08</span><span class="month">Jun 2025</span></div>
+          </div>
+          <div class="card-body-inner">
+            <span class="status-upcoming">Upcoming</span>
+            <h6>Indo-German Delegation: Cross-Farm Agroecology Field Study Tour</h6>
+            <div class="ev-meta">
+              <span><i class="bi bi-geo-alt-fill me-1" style="color:var(--primary);"></i>Kadapa &amp; Kurnool Districts, AP</span>
+              <span><i class="bi bi-clock me-1" style="color:var(--accent);"></i>Full Day Tour</span>
+              <span><i class="bi bi-people me-1" style="color:var(--primary);"></i>20-member delegation</span>
+            </div>
+            <a href="events.html" class="btn btn-success btn-sm mt-2"><i class="bi bi-arrow-right me-1"></i>View Details</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /upcoming -->
+
+    <!-- View All -->
+    <div class="text-center mt-5" data-aos="fade-up">
+      <a href="events.html" class="btn btn-outline-success btn-lg px-5 me-3">
+        <i class="bi bi-calendar3 me-2"></i>View All Events
+      </a>
+      <a href="#" class="btn btn-success btn-lg px-5">
+        <i class="bi bi-rss me-2"></i>Subscribe to Newsletter
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <div class="footer-brand">
+          <img src="../assets/img/logo.png" alt="IGGAARL" style="height:52px; filter:brightness(0) invert(1);">
+          <p>IGGAARL Campus, Pulivendula, YSR Kadapa, Andhra Pradesh – 516390, India</p>
+          <p><i class="bi bi-envelope me-2"></i>iggaarl@ryss.ap.gov.in</p>
+        </div>
+        <div class="footer-social">
+          <a href="https://x.com/iggaarl" target="_blank"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://www.instagram.com/iggaarl" target="_blank"><i class="bi bi-instagram"></i></a>
+          <a href="https://linkedin.com/company/iggaarl" target="_blank"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="library.html">Library</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="news-events.html">News &amp; Events</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-col">
+          <h5>Policies</h5>
+          <ul>
+            <li><a href="rti.html">RTI</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="disclaimers.html">Disclaimers</a></li>
+            <li><a href="terms-conditions.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <span>&copy; 2025 IGGAARL. All Rights Reserved.</span>
+    <span><a href="disclaimers.html">Disclaimers</a> | <a href="terms-conditions.html">Terms</a></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

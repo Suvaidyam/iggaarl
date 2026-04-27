@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Calendar – IGGAARL</title>
+  <link rel="icon" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .calendar-table { width:100%; border-collapse:collapse; }
+    .calendar-table th { background:var(--primary); color:#fff; text-align:center; padding:10px 6px; font-size:.85rem; font-weight:600; }
+    .calendar-table td { text-align:center; padding:10px 6px; border:1px solid #e8f5e9; font-size:.9rem; vertical-align:top; }
+    .calendar-table td.other-month { color:#ccc; }
+    .calendar-table td.today { background:var(--primary); color:#fff; border-radius:50%; font-weight:700; }
+    .calendar-table td.has-event { background:#e8f5e9; font-weight:600; cursor:pointer; position:relative; }
+    .calendar-table td.has-event::after { content:''; display:block; width:6px; height:6px; background:var(--primary); border-radius:50%; margin:2px auto 0; }
+    .cal-event-item { display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid #f0f0f0; }
+    .cal-event-item:last-child { border-bottom:none; }
+    .cal-event-date { min-width:48px; text-align:center; background:var(--primary); color:#fff; border-radius:8px; padding:8px 4px; line-height:1.2; }
+    .cal-event-date .day { font-size:1.4rem; font-weight:700; display:block; }
+    .cal-event-date .month { font-size:.7rem; text-transform:uppercase; letter-spacing:.5px; }
+    .cal-event-body h6 { margin:0 0 4px; font-weight:600; font-size:.9rem; }
+    .cal-event-body p { margin:0; font-size:.8rem; color:#666; }
+    .cal-event-tag { display:inline-block; font-size:.7rem; padding:2px 8px; border-radius:20px; font-weight:600; margin-top:4px; }
+    .tag-academic { background:#e3f2fd; color:#1565c0; }
+    .tag-field { background:#e8f5e9; color:#2e7d32; }
+    .tag-exam { background:#fff3e0; color:#e65100; }
+    .tag-holiday { background:#fce4ec; color:#c62828; }
+    .month-nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+    .month-nav h5 { margin:0; font-weight:700; }
+    .key-date-row { display:flex; align-items:center; gap:14px; padding:12px 0; border-bottom:1px solid #f5f5f5; }
+    .key-date-row:last-child { border-bottom:none; }
+    .key-date-badge { min-width:80px; font-size:.78rem; font-weight:600; padding:4px 10px; border-radius:20px; text-align:center; }
+  </style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader"><div class="preloader-inner"><div class="preloader-spinner"></div><div class="preloader-text">IGGAARL</div></div></div>
+<div class="scroll-top" id="scrollTop"><i class="bi bi-arrow-up-short"></i></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <i class="bi bi-x-lg menu-close" id="menuClose"></i>
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="our-leaders.html">Our Mentors</a></li>
+    <li><a href="library.html">Library</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="login.html">Sign In</a></li>
+  </ul>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span><i class="bi bi-geo-alt-fill me-1"></i>Pulivendula, YSR Kadapa, Andhra Pradesh</span>
+        <div class="top-bar-links">
+          <a href="Calendar.html"><i class="bi bi-calendar-check me-1"></i>Calendar</a>
+          <a href="podcast.html"><i class="bi bi-broadcast-pin me-1"></i>Podcast</a>
+          <a href="webinar.html"><i class="bi bi-laptop me-1"></i>Webinar</a>
+          <a href="login.html" class="btn btn-success btn-sm"><i class="bi bi-person-circle me-1"></i>Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="header-main">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="../index.html"><img src="../assets/img/logo.png" alt="IGGAARL" class="logo-img"></a>
+        <nav class="main-nav d-none d-xl-flex">
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Home</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">About</a></li>
+              <li><a class="dropdown-item" href="our-leaders.html">Our Mentors</a></li>
+              <li><a class="dropdown-item" href="../index.html#partners">Our Partners</a></li>
+            </ul>
+          </div>
+          <a class="nav-link active" href="../index.html#academics">Academics</a>
+          <a class="nav-link" href="../index.html#research">Research</a>
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Resources</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="library.html">Library</a></li>
+              <li><a class="dropdown-item" href="research-library.html">Publications</a></li>
+              <li><a class="dropdown-item" href="global-library.html">Global Resources</a></li>
+              <li><a class="dropdown-item" href="success-stories.html">Success Stories</a></li>
+              <li><a class="dropdown-item" href="reports.html">Annual Reports</a></li>
+            </ul>
+          </div>
+          <a class="nav-link" href="news-events.html">News &amp; Events</a>
+          <a class="nav-link" href="gallery.html">Gallery</a>
+        </nav>
+        <button class="navbar-toggler d-xl-none" id="mobileMenuBtn"><i class="bi bi-list fs-1" style="color:var(--primary)"></i></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Page Banner -->
+<div class="page-banner">
+  <div class="container">
+    <h1>Academic Calendar</h1>
+    <div class="breadcrumb-wrap">
+      <a href="../index.html">Home</a><i class="bi bi-chevron-right" style="font-size:0.75rem;"></i><span>Academic Calendar</span>
+    </div>
+  </div>
+</div>
+
+<!-- Calendar Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-title">
+        <span class="label">Academic Year 2025–26</span>
+        <h2>IGGAARL Academic Calendar</h2>
+      </div>
+      <p class="text-muted mx-auto" style="max-width:680px;">Stay updated with all academic sessions, field training dates, examinations, farmer workshops, and institutional events planned across the year at IGGAARL.</p>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Calendar Column -->
+      <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- April 2025 -->
+        <div class="card border-0 shadow-sm mb-4 p-4">
+          <div class="month-nav">
+            <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-chevron-left"></i></button>
+            <h5>April 2025</h5>
+            <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-chevron-right"></i></button>
+          </div>
+          <table class="calendar-table">
+            <thead>
+              <tr>
+                <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="other-month">30</td>
+                <td class="other-month">31</td>
+                <td>1</td>
+                <td class="has-event">2<br><small style="font-size:.65rem;color:var(--primary)">Orientation</small></td>
+                <td>3</td>
+                <td>4</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td class="has-event">7<br><small style="font-size:.65rem;color:var(--primary)">Admission</small></td>
+                <td>8</td>
+                <td>9</td>
+                <td>10</td>
+                <td class="has-event">11<br><small style="font-size:.65rem;color:var(--primary)">Field Visit</small></td>
+                <td>12</td>
+              </tr>
+              <tr>
+                <td class="has-event" style="background:#fce4ec;color:#c62828;">13<br><small style="font-size:.65rem;">Holiday</small></td>
+                <td class="has-event">14<br><small style="font-size:.65rem;color:var(--primary)">Workshop</small></td>
+                <td>15</td>
+                <td>16</td>
+                <td>17</td>
+                <td>18</td>
+                <td class="has-event">19<br><small style="font-size:.65rem;color:var(--primary)">Webinar</small></td>
+              </tr>
+              <tr>
+                <td>20</td>
+                <td>21</td>
+                <td class="has-event">22<br><small style="font-size:.65rem;color:var(--primary)">Earth Day</small></td>
+                <td>23</td>
+                <td>24</td>
+                <td>25</td>
+                <td class="has-event">26<br><small style="font-size:.65rem;color:var(--primary)">Farmer Day</small></td>
+              </tr>
+              <tr>
+                <td class="today">27</td>
+                <td class="has-event">28<br><small style="font-size:.65rem;color:var(--primary)">Lecture</small></td>
+                <td>29</td>
+                <td class="has-event">30<br><small style="font-size:.65rem;color:var(--primary)">Exam End</small></td>
+                <td class="other-month">1</td>
+                <td class="other-month">2</td>
+                <td class="other-month">3</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- May 2025 -->
+        <div class="card border-0 shadow-sm mb-4 p-4">
+          <div class="month-nav">
+            <h5>May 2025</h5>
+          </div>
+          <table class="calendar-table">
+            <thead>
+              <tr>
+                <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="other-month">27</td>
+                <td class="other-month">28</td>
+                <td class="other-month">29</td>
+                <td class="other-month">30</td>
+                <td class="has-event">1<br><small style="font-size:.65rem;color:var(--primary)">May Day</small></td>
+                <td>2</td>
+                <td>3</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td class="has-event">5<br><small style="font-size:.65rem;color:var(--primary)">Kharif Prep</small></td>
+                <td>6</td>
+                <td>7</td>
+                <td class="has-event">8<br><small style="font-size:.65rem;color:var(--primary)">Exam</small></td>
+                <td class="has-event">9<br><small style="font-size:.65rem;color:var(--primary)">Exam</small></td>
+                <td>10</td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td>12</td>
+                <td class="has-event">13<br><small style="font-size:.65rem;color:var(--primary)">Thesis Sub.</small></td>
+                <td>14</td>
+                <td>15</td>
+                <td class="has-event">16<br><small style="font-size:.65rem;color:var(--primary)">Field Camp</small></td>
+                <td class="has-event">17<br><small style="font-size:.65rem;color:var(--primary)">Field Camp</small></td>
+              </tr>
+              <tr>
+                <td class="has-event">18<br><small style="font-size:.65rem;color:var(--primary)">Field Camp</small></td>
+                <td>19</td>
+                <td>20</td>
+                <td class="has-event">21<br><small style="font-size:.65rem;color:var(--primary)">Seminar</small></td>
+                <td>22</td>
+                <td>23</td>
+                <td>24</td>
+              </tr>
+              <tr>
+                <td>25</td>
+                <td class="has-event">26<br><small style="font-size:.65rem;color:var(--primary)">Admission</small></td>
+                <td>27</td>
+                <td>28</td>
+                <td>29</td>
+                <td class="has-event">30<br><small style="font-size:.65rem;color:var(--primary)">Workshop</small></td>
+                <td>31</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Key Academic Dates -->
+        <div class="card border-0 shadow-sm p-4" data-aos="fade-up" data-aos-delay="150">
+          <h5 class="fw-bold mb-4"><i class="bi bi-pin-angle-fill text-success me-2"></i>Key Academic Dates – 2025–26</h5>
+          <div class="key-date-row">
+            <span class="key-date-badge" style="background:#e8f5e9;color:#2e7d32;">2 Apr 2025</span>
+            <div><strong>New Student Orientation</strong><p class="text-muted small mb-0">Orientation programme for all incoming Farmer Scientist cohort and research fellows</p></div>
+          </div>
+          <div class="key-date-row">
+            <span class="key-date-badge" style="background:#e3f2fd;color:#1565c0;">7–11 Apr</span>
+            <div><strong>Admission Portal Open – Summer Cohort 2025</strong><p class="text-muted small mb-0">Online applications accepted for Natural Farming Diploma and Certificate programmes</p></div>
+          </div>
+          <div class="key-date-row">
+            <span class="key-date-badge" style="background:#fff3e0;color:#e65100;">8–9 May</span>
+            <div><strong>Semester I End Examinations</strong><p class="text-muted small mb-0">Theory examinations for all enrolled diploma students; practical assessments on 10 May</p></div>
+          </div>
+          <div class="key-date-row">
+            <span class="key-date-badge" style="background:#e8f5e9;color:#2e7d32;">13 May</span>
+            <div><strong>Research Thesis Submission Deadline</strong><p class="text-muted small mb-0">Final thesis/dissertation due for current batch Research Fellows</p></div>
+          </div>
+          <div class="key-date-row">
+            <span class="key-date-badge" style="background:#e8f5e9;color:#2e7d32;">16–18 May</span>
+            <div><strong>Kharif Season Field Immersion Camp</strong><p class="text-muted small mb-0">3-day residential field camp at IGGAARL demonstration plots; practical training on sowing, Beejamrutha, and Jeevamrutha preparation</p></div>
+          </div>
+          <div class="key-date-row">
+            <span class="key-date-badge" style="background:#e3f2fd;color:#1565c0;">26 May</span>
+            <div><strong>Admission Deadline – Farmer Scientist Program 2025</strong><p class="text-muted small mb-0">Last date to submit applications for the 6-month Farmer Scientist residential programme</p></div>
+          </div>
+          <div class="key-date-row">
+            <span class="key-date-badge" style="background:#fce4ec;color:#c62828;">1 Jun</span>
+            <div><strong>Kharif Academic Semester Begins</strong><p class="text-muted small mb-0">Commencement of Semester II – Kharif season modules, crop management, integrated pest management</p></div>
+          </div>
+          <div class="key-date-row">
+            <span class="key-date-badge" style="background:#e8f5e9;color:#2e7d32;">14–16 Jul</span>
+            <div><strong>Annual Farmer Scientist Conference</strong><p class="text-muted small mb-0">Presentation of research findings by Farmer Scientists; open to all partner institutions and farmers</p></div>
+          </div>
+          <div class="key-date-row">
+            <span class="key-date-badge" style="background:#fff3e0;color:#e65100;">15 Aug</span>
+            <div><strong>Independence Day Lecture Series</strong><p class="text-muted small mb-0">Annual public lecture on food sovereignty and natural farming by a distinguished speaker</p></div>
+          </div>
+          <div class="key-date-row">
+            <span class="key-date-badge" style="background:#e3f2fd;color:#1565c0;">Oct–Nov</span>
+            <div><strong>Rabi Season Field Demonstrations</strong><p class="text-muted small mb-0">Scheduled demonstrations across 12 districts; students participate as field coordinators</p></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Events Sidebar -->
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="card border-0 shadow-sm p-4 mb-4">
+          <h5 class="fw-bold mb-4"><i class="bi bi-calendar2-event-fill text-success me-2"></i>Upcoming Events</h5>
+
+          <div class="cal-event-item">
+            <div class="cal-event-date"><span class="day">28</span><span class="month">Apr</span></div>
+            <div class="cal-event-body">
+              <h6>Guest Lecture: Soil Microbiome Science</h6>
+              <p>Prof. Anand Sharma, ICAR-NBSS&LUP, Nagpur</p>
+              <span class="cal-event-tag tag-academic">Academic</span>
+            </div>
+          </div>
+
+          <div class="cal-event-item">
+            <div class="cal-event-date"><span class="day">30</span><span class="month">Apr</span></div>
+            <div class="cal-event-body">
+              <h6>Semester I Examinations End</h6>
+              <p>Last day of theory exams; results within 3 weeks</p>
+              <span class="cal-event-tag tag-exam">Examination</span>
+            </div>
+          </div>
+
+          <div class="cal-event-item">
+            <div class="cal-event-date"><span class="day">05</span><span class="month">May</span></div>
+            <div class="cal-event-body">
+              <h6>Kharif Crop Preparation Workshop</h6>
+              <p>Seed selection, Beejamrutha preparation demo, field layout planning</p>
+              <span class="cal-event-tag tag-field">Field Training</span>
+            </div>
+          </div>
+
+          <div class="cal-event-item">
+            <div class="cal-event-date"><span class="day">13</span><span class="month">May</span></div>
+            <div class="cal-event-body">
+              <h6>Research Thesis Submission</h6>
+              <p>Deadline for all Research Fellow dissertations</p>
+              <span class="cal-event-tag tag-exam">Deadline</span>
+            </div>
+          </div>
+
+          <div class="cal-event-item">
+            <div class="cal-event-date"><span class="day">16</span><span class="month">May</span></div>
+            <div class="cal-event-body">
+              <h6>Kharif Field Immersion Camp Begins</h6>
+              <p>3-day on-farm residential camp at IGGAARL demo plots</p>
+              <span class="cal-event-tag tag-field">Field Camp</span>
+            </div>
+          </div>
+
+          <div class="cal-event-item">
+            <div class="cal-event-date"><span class="day">21</span><span class="month">May</span></div>
+            <div class="cal-event-body">
+              <h6>Annual Research Seminar 2025</h6>
+              <p>Presentation of faculty and student research findings; open registration</p>
+              <span class="cal-event-tag tag-academic">Academic</span>
+            </div>
+          </div>
+
+          <div class="cal-event-item">
+            <div class="cal-event-date"><span class="day">26</span><span class="month">May</span></div>
+            <div class="cal-event-body">
+              <h6>Farmer Scientist Program – Admissions Close</h6>
+              <p>Final date to apply for July 2025 intake</p>
+              <span class="cal-event-tag tag-academic">Admissions</span>
+            </div>
+          </div>
+
+          <div class="cal-event-item">
+            <div class="cal-event-date"><span class="day">30</span><span class="month">May</span></div>
+            <div class="cal-event-body">
+              <h6>Natural Pest Management Workshop</h6>
+              <p>Agniastra, Brahmastra and panchagavya preparation for Kharif season</p>
+              <span class="cal-event-tag tag-field">Workshop</span>
+            </div>
+          </div>
+
+          <div class="cal-event-item">
+            <div class="cal-event-date"><span class="day">01</span><span class="month">Jun</span></div>
+            <div class="cal-event-body">
+              <h6>Kharif Semester Commencement</h6>
+              <p>Opening of Semester II – Kharif crop production modules</p>
+              <span class="cal-event-tag tag-academic">Academic</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Legend -->
+        <div class="card border-0 shadow-sm p-4">
+          <h6 class="fw-bold mb-3">Calendar Legend</h6>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="cal-event-tag tag-academic"><i class="bi bi-circle-fill me-1" style="font-size:.5rem;"></i>Academic</span>
+            <span class="cal-event-tag tag-field"><i class="bi bi-circle-fill me-1" style="font-size:.5rem;"></i>Field Training</span>
+            <span class="cal-event-tag tag-exam"><i class="bi bi-circle-fill me-1" style="font-size:.5rem;"></i>Examination</span>
+            <span class="cal-event-tag tag-holiday"><i class="bi bi-circle-fill me-1" style="font-size:.5rem;"></i>Holiday</span>
+          </div>
+          <hr>
+          <p class="text-muted small mb-0">Highlighted dates indicate events. Click or hover on a date to see event details. All times are in IST (UTC+5:30).</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <div class="footer-brand">
+          <img src="../assets/img/logo.png" alt="IGGAARL" style="height:52px; filter:brightness(0) invert(1);">
+          <p>IGGAARL Campus, Pulivendula, YSR Kadapa, Andhra Pradesh – 516390, India</p>
+          <p><i class="bi bi-envelope me-2"></i>iggaarl@ryss.ap.gov.in</p>
+        </div>
+        <div class="footer-social">
+          <a href="https://x.com/iggaarl" target="_blank"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://www.instagram.com/iggaarl" target="_blank"><i class="bi bi-instagram"></i></a>
+          <a href="https://linkedin.com/company/iggaarl" target="_blank"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="library.html">Library</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="news-events.html">News &amp; Events</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-col">
+          <h5>Policies</h5>
+          <ul>
+            <li><a href="rti.html">RTI</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="disclaimers.html">Disclaimers</a></li>
+            <li><a href="terms-conditions.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <span>&copy; 2025 IGGAARL. All Rights Reserved.</span>
+    <span><a href="disclaimers.html">Disclaimers</a> | <a href="terms-conditions.html">Terms</a></span>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

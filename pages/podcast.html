@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Podcasts – IGGAARL</title>
+  <link rel="icon" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .podcast-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 3px 18px rgba(0,0,0,.08); transition: transform .3s, box-shadow .3s; height: 100%; display: flex; flex-direction: column; }
+    .podcast-card:hover { transform: translateY(-6px); box-shadow: 0 10px 30px rgba(0,0,0,.13); }
+    .podcast-thumb-wrap { position: relative; }
+    .podcast-thumb-wrap img { width: 100%; height: 200px; object-fit: cover; }
+    .podcast-play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff; box-shadow: 0 4px 16px rgba(0,0,0,.3); transition: transform .25s, background .25s; cursor: pointer; }
+    .podcast-card:hover .podcast-play-btn { transform: translate(-50%,-50%) scale(1.1); background: var(--primary-dark); }
+    .ep-count-badge { position: absolute; top: 12px; right: 12px; background: var(--accent); color: #fff; padding: 4px 12px; border-radius: 20px; font-size: .75rem; font-weight: 700; }
+    .new-badge { position: absolute; top: 12px; left: 12px; background: #e53935; color: #fff; padding: 4px 10px; border-radius: 20px; font-size: .72rem; font-weight: 700; }
+    .podcast-card .card-body-inner { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; }
+    .podcast-card .pod-category { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: .72rem; font-weight: 700; margin-bottom: 8px; }
+    .cat-science { background: #e8f5e9; color: #2e7d32; }
+    .cat-farmer { background: #fff3e0; color: #e65100; }
+    .cat-policy { background: #f3e5f5; color: #6a1b9a; }
+    .cat-intl { background: #e3f2fd; color: #1565c0; }
+    .cat-practice { background: #fce4ec; color: #c2185b; }
+    .podcast-card h5 { font-weight: 700; font-size: .97rem; color: var(--primary-dark); margin-bottom: 6px; line-height: 1.4; }
+    .podcast-card p { font-size: .82rem; color: #666; margin-bottom: .8rem; flex: 1; line-height: 1.6; }
+    .podcast-card .pod-meta { font-size: .78rem; color: #999; display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: .8rem; }
+    .episode-row { background: #fff; border-radius: 12px; padding: 1rem 1.4rem; box-shadow: 0 2px 12px rgba(0,0,0,.07); display: flex; align-items: center; gap: 1rem; transition: box-shadow .25s; margin-bottom: .8rem; }
+    .episode-row:hover { box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+    .ep-num { width: 40px; min-width: 40px; height: 40px; border-radius: 50%; background: var(--bg-light); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: .88rem; color: var(--primary); }
+    .ep-play { width: 40px; min-width: 40px; height: 40px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1rem; color: #fff; cursor: pointer; transition: background .25s; }
+    .ep-play:hover { background: var(--primary-dark); }
+    .ep-info { flex: 1; }
+    .ep-info h6 { font-weight: 700; font-size: .9rem; margin-bottom: 3px; color: var(--primary-dark); }
+    .ep-info .ep-desc { font-size: .78rem; color: #888; margin: 0; }
+    .ep-duration { font-size: .78rem; color: #aaa; min-width: 50px; text-align: right; }
+    .search-bar-wrap { background: #fff; border-radius: 50px; padding: 6px 6px 6px 20px; display: flex; align-items: center; box-shadow: 0 2px 18px rgba(0,0,0,.1); margin-bottom: 2.5rem; }
+    .search-bar-wrap input { border: none; outline: none; flex: 1; font-size: 1rem; background: transparent; }
+    .search-bar-wrap button { border-radius: 50px; padding: 8px 24px; }
+    .section-heading-strip { background: linear-gradient(90deg, var(--primary) 0%, transparent 100%); padding: 10px 20px; border-radius: 8px; margin-bottom: 1.8rem; }
+    .section-heading-strip h3 { color: #fff; font-weight: 800; font-size: 1.3rem; margin: 0; }
+    .subscribe-bar { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); border-radius: 16px; padding: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; }
+    .subscribe-bar h4 { color: #fff; font-weight: 800; margin: 0; font-size: 1.2rem; }
+    .subscribe-bar p { color: rgba(255,255,255,.8); margin: 4px 0 0; font-size: .85rem; }
+    .platform-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .platform-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: 30px; font-size: .83rem; font-weight: 600; text-decoration: none; transition: transform .2s; }
+    .platform-btn:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader"><div class="preloader-inner"><div class="preloader-spinner"></div><div class="preloader-text">IGGAARL</div></div></div>
+<div class="scroll-top" id="scrollTop"><i class="bi bi-arrow-up-short"></i></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <i class="bi bi-x-lg menu-close" id="menuClose"></i>
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="our-leaders.html">Our Mentors</a></li>
+    <li><a href="library.html">Library</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="login.html">Sign In</a></li>
+  </ul>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span><i class="bi bi-geo-alt-fill me-1"></i>Pulivendula, YSR Kadapa, Andhra Pradesh</span>
+        <div class="top-bar-links">
+          <a href="Calendar.html"><i class="bi bi-calendar-check me-1"></i>Calendar</a>
+          <a href="podcast.html" class="active"><i class="bi bi-broadcast-pin me-1"></i>Podcast</a>
+          <a href="webinar.html"><i class="bi bi-laptop me-1"></i>Webinar</a>
+          <a href="login.html" class="btn btn-success btn-sm"><i class="bi bi-person-circle me-1"></i>Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="header-main">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="../index.html"><img src="../assets/img/logo.png" alt="IGGAARL" class="logo-img"></a>
+        <nav class="main-nav d-none d-xl-flex">
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Home</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">About</a></li>
+              <li><a class="dropdown-item" href="our-leaders.html">Our Mentors</a></li>
+              <li><a class="dropdown-item" href="../index.html#partners">Our Partners</a></li>
+            </ul>
+          </div>
+          <a class="nav-link" href="../index.html#academics">Academics</a>
+          <a class="nav-link" href="../index.html#research">Research</a>
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Resources</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="library.html">Library</a></li>
+              <li><a class="dropdown-item" href="research-library.html">Publications</a></li>
+              <li><a class="dropdown-item" href="global-library.html">Global Resources</a></li>
+              <li><a class="dropdown-item" href="success-stories.html">Success Stories</a></li>
+              <li><a class="dropdown-item" href="reports.html">Annual Reports</a></li>
+            </ul>
+          </div>
+          <a class="nav-link" href="news-events.html">News &amp; Events</a>
+          <a class="nav-link" href="gallery.html">Gallery</a>
+        </nav>
+        <button class="navbar-toggler d-xl-none" id="mobileMenuBtn"><i class="bi bi-list fs-1" style="color:var(--primary)"></i></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Page Banner -->
+<section class="page-banner" style="background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%); padding: 80px 0; text-align:center; color:#fff;">
+  <div class="container">
+    <nav aria-label="breadcrumb" style="justify-content:center; display:flex; margin-bottom:.8rem;">
+      <ol class="breadcrumb" style="background:transparent; margin:0; padding:0;">
+        <li class="breadcrumb-item"><a href="../index.html" style="color:rgba(255,255,255,.75);">Home</a></li>
+        <li class="breadcrumb-item active" style="color:#fff;">Podcasts</li>
+      </ol>
+    </nav>
+    <h1 class="display-5 fw-bold mb-2"><i class="bi bi-broadcast-pin me-3"></i>Podcasts</h1>
+    <p class="lead" style="color:rgba(255,255,255,.85); max-width:640px; margin:0 auto;">Expert conversations on Natural Farming, Agroecology, Farmer Voices, and Global Agricultural Science</p>
+    <div class="mt-3 d-flex justify-content-center gap-3 flex-wrap">
+      <span class="badge bg-white text-success px-3 py-2"><i class="bi bi-broadcast me-1"></i>45+ Episodes</span>
+      <span class="badge bg-white text-success px-3 py-2"><i class="bi bi-headphones me-1"></i>12,000+ Listeners</span>
+      <span class="badge bg-white text-success px-3 py-2"><i class="bi bi-globe me-1"></i>8 Languages</span>
+    </div>
+  </div>
+</section>
+
+<!-- Podcasts Section -->
+<section class="section-pad" style="background: var(--bg-light);">
+  <div class="container">
+
+    <!-- Subscribe Bar -->
+    <div class="subscribe-bar" data-aos="fade-up">
+      <div>
+        <h4><i class="bi bi-rss me-2" style="color:var(--accent);"></i>Subscribe to IGGAARL Podcast</h4>
+        <p>Get new episodes on your favourite platform</p>
+      </div>
+      <div class="platform-btns">
+        <a href="#" class="platform-btn bg-white text-dark"><i class="bi bi-apple" style="color:#555;"></i>Apple Podcasts</a>
+        <a href="#" class="platform-btn" style="background:#1DB954;color:#fff;"><i class="bi bi-spotify"></i>Spotify</a>
+        <a href="#" class="platform-btn" style="background:#FF0000;color:#fff;"><i class="bi bi-youtube"></i>YouTube</a>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-bar-wrap" data-aos="fade-up">
+      <i class="bi bi-search me-2 text-muted"></i>
+      <input type="text" placeholder="Search episodes by title, guest, or topic...">
+      <button class="btn btn-success">Search</button>
+    </div>
+
+    <!-- New Podcasts -->
+    <div class="section-heading-strip" data-aos="fade-right">
+      <h3><i class="bi bi-stars me-2"></i>New Podcasts</h3>
+    </div>
+    <div class="row g-4 mb-5">
+
+      <!-- Podcast 1 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="podcast-card">
+          <div class="podcast-thumb-wrap">
+            <img src="../assets/img/audio_img.png" alt="Jeevamrut Science">
+            <div class="podcast-play-btn"><i class="bi bi-play-fill"></i></div>
+            <span class="ep-count-badge">EP 45</span>
+            <span class="new-badge">NEW</span>
+          </div>
+          <div class="card-body-inner">
+            <span class="pod-category cat-science"><i class="bi bi-flask me-1"></i>Science</span>
+            <h5>The Science Behind Jeevamrut: How Cow-Based Preparations Transform Soil Biology</h5>
+            <p>Dr. Priya Nair and Prof. Thomas Müller break down the latest research on how Jeevamrut inoculates soil with beneficial microorganisms and stimulates enzymatic activity.</p>
+            <div class="pod-meta">
+              <span><i class="bi bi-mic me-1"></i>Dr. Priya Nair</span>
+              <span><i class="bi bi-clock me-1"></i>52 mins</span>
+              <span><i class="bi bi-calendar me-1"></i>Apr 2025</span>
+            </div>
+            <div class="d-flex gap-2 flex-wrap mt-auto">
+              <a href="#" class="btn btn-success btn-sm"><i class="bi bi-play-fill me-1"></i>Listen Now</a>
+              <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-download me-1"></i>Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Podcast 2 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="podcast-card">
+          <div class="podcast-thumb-wrap">
+            <img src="../assets/img/services-1.jpg" alt="Farmer Voices">
+            <div class="podcast-play-btn"><i class="bi bi-play-fill"></i></div>
+            <span class="ep-count-badge">EP 44</span>
+            <span class="new-badge">NEW</span>
+          </div>
+          <div class="card-body-inner">
+            <span class="pod-category cat-farmer"><i class="bi bi-person me-1"></i>Farmer Voices</span>
+            <h5>From Debt to Dignity: A Kadapa Farmer's Journey with Zero-Budget Natural Farming</h5>
+            <p>Narayan Reddy from Pulivendula shares his remarkable transformation from heavily indebted chemical farmer to a celebrated ZBNF practitioner earning twice his previous income.</p>
+            <div class="pod-meta">
+              <span><i class="bi bi-mic me-1"></i>Narayan Reddy</span>
+              <span><i class="bi bi-clock me-1"></i>44 mins</span>
+              <span><i class="bi bi-calendar me-1"></i>Apr 2025</span>
+            </div>
+            <div class="d-flex gap-2 flex-wrap mt-auto">
+              <a href="#" class="btn btn-success btn-sm"><i class="bi bi-play-fill me-1"></i>Listen Now</a>
+              <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-download me-1"></i>Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Podcast 3 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+        <div class="podcast-card">
+          <div class="podcast-thumb-wrap">
+            <img src="../assets/img/services-2.jpg" alt="Indo-German">
+            <div class="podcast-play-btn"><i class="bi bi-play-fill"></i></div>
+            <span class="ep-count-badge">EP 43</span>
+          </div>
+          <div class="card-body-inner">
+            <span class="pod-category cat-intl"><i class="bi bi-globe me-1"></i>International</span>
+            <h5>Transatlantic Perspectives: What India and Germany Can Learn From Each Other on Agroecology</h5>
+            <p>A fascinating cross-cultural conversation with Dr. Hans Weber of the Leibniz Institute and IGGAARL's Director on divergent approaches to agroecology in the Global North and South.</p>
+            <div class="pod-meta">
+              <span><i class="bi bi-mic me-1"></i>Dr. Hans Weber</span>
+              <span><i class="bi bi-clock me-1"></i>61 mins</span>
+              <span><i class="bi bi-calendar me-1"></i>Mar 2025</span>
+            </div>
+            <div class="d-flex gap-2 flex-wrap mt-auto">
+              <a href="#" class="btn btn-success btn-sm"><i class="bi bi-play-fill me-1"></i>Listen Now</a>
+              <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-download me-1"></i>Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Podcast 4 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="podcast-card">
+          <div class="podcast-thumb-wrap">
+            <img src="../assets/img/services-3.jpg" alt="Policy">
+            <div class="podcast-play-btn"><i class="bi bi-play-fill"></i></div>
+            <span class="ep-count-badge">EP 42</span>
+          </div>
+          <div class="card-body-inner">
+            <span class="pod-category cat-policy"><i class="bi bi-building me-1"></i>Policy</span>
+            <h5>Can Natural Farming Feed India? Policy, Scale, and the Political Economy of Agricultural Transition</h5>
+            <p>Prof. Vandana Bhat of JNU debates with IGGAARL's research head on the policy levers needed for a nationwide natural farming transition, addressing productivity myths and institutional barriers.</p>
+            <div class="pod-meta">
+              <span><i class="bi bi-mic me-1"></i>Prof. Vandana Bhat</span>
+              <span><i class="bi bi-clock me-1"></i>58 mins</span>
+              <span><i class="bi bi-calendar me-1"></i>Mar 2025</span>
+            </div>
+            <div class="d-flex gap-2 flex-wrap mt-auto">
+              <a href="#" class="btn btn-success btn-sm"><i class="bi bi-play-fill me-1"></i>Listen Now</a>
+              <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-download me-1"></i>Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Podcast 5 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="podcast-card">
+          <div class="podcast-thumb-wrap">
+            <img src="../assets/img/services-4.jpg" alt="Practice">
+            <div class="podcast-play-btn"><i class="bi bi-play-fill"></i></div>
+            <span class="ep-count-badge">EP 41</span>
+          </div>
+          <div class="card-body-inner">
+            <span class="pod-category cat-practice"><i class="bi bi-tools me-1"></i>Practice</span>
+            <h5>Step-by-Step: Preparing and Applying Panchagavya for Crop Immunity Building</h5>
+            <p>A practical deep-dive episode where IGGAARL's field trainer walks through the exact process of making Panchagavya, understanding its shelf life, dosage, and application timings for best results.</p>
+            <div class="pod-meta">
+              <span><i class="bi bi-mic me-1"></i>K. Venkateswara Rao</span>
+              <span><i class="bi bi-clock me-1"></i>38 mins</span>
+              <span><i class="bi bi-calendar me-1"></i>Feb 2025</span>
+            </div>
+            <div class="d-flex gap-2 flex-wrap mt-auto">
+              <a href="#" class="btn btn-success btn-sm"><i class="bi bi-play-fill me-1"></i>Listen Now</a>
+              <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-download me-1"></i>Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Podcast 6 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+        <div class="podcast-card">
+          <div class="podcast-thumb-wrap">
+            <img src="../assets/img/audio_img.png" alt="Women Farmers">
+            <div class="podcast-play-btn"><i class="bi bi-play-fill"></i></div>
+            <span class="ep-count-badge">EP 40</span>
+          </div>
+          <div class="card-body-inner">
+            <span class="pod-category cat-farmer"><i class="bi bi-person me-1"></i>Farmer Voices</span>
+            <h5>Women Leading the Green Revolution: Female Farmers Pioneering Natural Farming in Andhra Pradesh</h5>
+            <p>Three women farmers from YSR Kadapa, Kurnool, and Krishna districts share their experiences of learning ZBNF, forming self-help groups, and becoming community resource persons for other farmers.</p>
+            <div class="pod-meta">
+              <span><i class="bi bi-mic me-1"></i>Multiple Guests</span>
+              <span><i class="bi bi-clock me-1"></i>47 mins</span>
+              <span><i class="bi bi-calendar me-1"></i>Feb 2025</span>
+            </div>
+            <div class="d-flex gap-2 flex-wrap mt-auto">
+              <a href="#" class="btn btn-success btn-sm"><i class="bi bi-play-fill me-1"></i>Listen Now</a>
+              <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-download me-1"></i>Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /new podcasts row -->
+
+    <!-- All Episodes List -->
+    <div class="section-heading-strip" data-aos="fade-right">
+      <h3><i class="bi bi-list-ul me-2"></i>All Episodes</h3>
+    </div>
+    <div data-aos="fade-up">
+
+      <div class="episode-row">
+        <div class="ep-num">39</div>
+        <div class="ep-play"><i class="bi bi-play-fill"></i></div>
+        <div class="ep-info">
+          <h6>Biodiversity on the Farm: How Polyculture Systems Outperform Monocrops in Natural Farming</h6>
+          <p class="ep-desc">Dr. A. Krishnaswamy | Science | January 2025</p>
+        </div>
+        <span class="ep-duration">55 min</span>
+      </div>
+
+      <div class="episode-row">
+        <div class="ep-num">38</div>
+        <div class="ep-play"><i class="bi bi-play-fill"></i></div>
+        <div class="ep-info">
+          <h6>Water-Smart Farming: Integrating Natural Farming with Watershed Management in Dryland AP</h6>
+          <p class="ep-desc">Dr. M. Lakshmi | Practice | January 2025</p>
+        </div>
+        <span class="ep-duration">42 min</span>
+      </div>
+
+      <div class="episode-row">
+        <div class="ep-num">37</div>
+        <div class="ep-play"><i class="bi bi-play-fill"></i></div>
+        <div class="ep-info">
+          <h6>Carbon Credits and Natural Farming: Can Farmers Get Paid for Sequestering Carbon?</h6>
+          <p class="ep-desc">Prof. R. Venkat | Policy | December 2024</p>
+        </div>
+        <span class="ep-duration">49 min</span>
+      </div>
+
+      <div class="episode-row">
+        <div class="ep-num">36</div>
+        <div class="ep-play"><i class="bi bi-play-fill"></i></div>
+        <div class="ep-info">
+          <h6>From Lab to Farm: Translating Agroecology Research into Extension Practice in India</h6>
+          <p class="ep-desc">IGGAARL Research Team | Science | December 2024</p>
+        </div>
+        <span class="ep-duration">53 min</span>
+      </div>
+
+      <div class="episode-row">
+        <div class="ep-num">35</div>
+        <div class="ep-play"><i class="bi bi-play-fill"></i></div>
+        <div class="ep-info">
+          <h6>Agroforestry in Practice: Trees, Crops, and Livelihoods in a Changing Climate</h6>
+          <p class="ep-desc">Dr. K. Sundar | Practice | November 2024</p>
+        </div>
+        <span class="ep-duration">61 min</span>
+      </div>
+
+    </div><!-- /all episodes -->
+
+    <div class="text-center mt-4" data-aos="fade-up">
+      <a href="#" class="btn btn-outline-success btn-lg px-5">Load More Episodes <i class="bi bi-arrow-down-circle ms-2"></i></a>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <div class="footer-brand">
+          <img src="../assets/img/logo.png" alt="IGGAARL" style="height:52px; filter:brightness(0) invert(1);">
+          <p>IGGAARL Campus, Pulivendula, YSR Kadapa, Andhra Pradesh – 516390, India</p>
+          <p><i class="bi bi-envelope me-2"></i>iggaarl@ryss.ap.gov.in</p>
+        </div>
+        <div class="footer-social">
+          <a href="https://x.com/iggaarl" target="_blank"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://www.instagram.com/iggaarl" target="_blank"><i class="bi bi-instagram"></i></a>
+          <a href="https://linkedin.com/company/iggaarl" target="_blank"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="library.html">Library</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="news-events.html">News &amp; Events</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="footer-col">
+          <h5>Policies</h5>
+          <ul>
+            <li><a href="rti.html">RTI</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="disclaimers.html">Disclaimers</a></li>
+            <li><a href="terms-conditions.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <span>&copy; 2025 IGGAARL. All Rights Reserved.</span>
+    <span><a href="disclaimers.html">Disclaimers</a> | <a href="terms-conditions.html">Terms</a></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
